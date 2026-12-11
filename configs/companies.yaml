@@ -3442,3 +3442,279 @@
   hq_country: CH
   priority: 3
   enabled: true
+
+# --- Coverage audit of 2026-12-11: European employers and firms missing from the registry ---
+# Probed with tools/probe_ats.py's endpoints, then each board's content read (board name,
+# titles, offices) to rule out namesakes: `fulcrum`, `arini`, `eon`, `atp`, `kbc`, `aurora`,
+# `dnb` (Lever: Dun & Bradstreet), `wise` (Greenhouse), `clearwater` and the Personio
+# `revolut`/`trading212` tenants all belong to someone else and are left out.
+
+- slug: gsa_capital
+  name: GSA Capital
+  source: greenhouse  # verified 2026-12-11 — board "GSA", London
+  token: "gsacapital"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: quadrature_capital
+  name: Quadrature Capital
+  source: greenhouse  # verified 2026-12-11 — London, New York (an Ashby board `quadrature` repeats one posting)
+  token: "quadraturecapital"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: vivcourt_trading
+  name: VivCourt Trading
+  source: greenhouse  # verified 2026-12-11 — Sydney: FPGA, trader, quant researcher
+  token: "vivcourt"
+  sector: prop_trading
+  hq_country: AU
+  priority: 1
+  enabled: true
+
+- slug: gelber_group
+  name: Gelber Group
+  source: greenhouse  # verified 2026-12-11 — Chicago, Amsterdam
+  token: "gelbergroup"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: aquatic_capital
+  name: Aquatic Capital Management
+  source: greenhouse  # verified 2026-12-11 — Chicago, New York, London
+  token: "aquaticcapitalmanagement"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: scientech_research
+  name: Scientech Research
+  source: ashby  # verified 2026-12-11 — junior quant developer / researcher, New Jersey, Shanghai
+  token: "scientech-research"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: clear_street
+  name: Clear Street
+  source: greenhouse  # verified 2026-12-11
+  token: "clearstreet"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: iex_group
+  name: IEX Group
+  source: greenhouse  # verified 2026-12-11
+  token: "iex"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: exegy
+  name: Exegy
+  source: ashby  # verified 2026-12-11 — FPGA / market data, St. Louis, Montreal, Belfast
+  token: "exegy"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: kpler
+  name: Kpler
+  source: lever  # verified 2026-12-11 — commodities data, Paris HQ
+  token: "kpler"
+  sector: vendor
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: swissquote
+  name: Swissquote
+  source: smartrecruiters  # verified 2026-12-11 — company "Swissquote", Gland
+  token: "swissquote"
+  sector: bank_other
+  hq_country: CH
+  priority: 2
+  enabled: true
+
+- slug: tp_icap
+  name: TP ICAP
+  source: smartrecruiters  # verified 2026-12-11 — company "TP ICAP", London; few postings
+  token: "tpicap"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: louis_dreyfus
+  name: Louis Dreyfus Company
+  source: smartrecruiters  # verified 2026-12-11 — commodity merchant, most postings are operations
+  token: "louisdreyfuscompany"
+  sector: prop_trading
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: enspired
+  name: enspired
+  source: recruitee  # verified 2026-12-11 — battery / power trading, Vienna
+  token: "enspired"
+  sector: prop_trading
+  hq_country: AT
+  priority: 3
+  enabled: true
+
+- slug: entrix
+  name: Entrix
+  source: personio  # verified 2026-12-11 — battery trading, Munich
+  token: "entrix"
+  sector: prop_trading
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: coinbase
+  name: Coinbase
+  source: greenhouse  # verified 2026-12-11
+  token: "coinbase"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: kraken
+  name: Kraken
+  source: ashby  # verified 2026-12-11
+  token: "kraken.com"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: gemini
+  name: Gemini
+  source: greenhouse  # verified 2026-12-11 — the exchange (Scottsdale, New York)
+  token: "gemini"
+  sector: crypto
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: bitvavo
+  name: Bitvavo
+  source: ashby  # verified 2026-12-11 — Amsterdam, low-latency backend
+  token: "bitvavo"
+  sector: crypto
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: bitpanda
+  name: Bitpanda
+  source: greenhouse  # verified 2026-12-11 — Vienna, Barcelona
+  token: "bitpanda"
+  sector: crypto
+  hq_country: AT
+  priority: 3
+  enabled: true
+
+- slug: ledger
+  name: Ledger
+  source: ashby  # verified 2026-12-11 — Paris
+  token: "ledger"
+  sector: crypto
+  hq_country: FR
+  priority: 3
+  enabled: true
+
+- slug: monzo
+  name: Monzo
+  source: greenhouse  # verified 2026-12-11
+  token: "monzo"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: wise
+  name: Wise
+  source: smartrecruiters  # verified 2026-12-11 — company "Wise" (the Greenhouse `wise` is someone else)
+  token: "wise"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: trading_212
+  name: Trading 212
+  source: ashby  # verified 2026-12-11 — London, Sofia
+  token: "trading212"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: hargreaves_lansdown
+  name: Hargreaves Lansdown
+  source: ashby  # verified 2026-12-11 — Bristol
+  token: "hargreaves-lansdown"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: bunq
+  name: bunq
+  source: recruitee  # verified 2026-12-11 — Amsterdam
+  token: "bunq"
+  sector: vendor
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: mollie
+  name: Mollie
+  source: ashby  # verified 2026-12-11 — Amsterdam
+  token: "mollie"
+  sector: vendor
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: feedzai
+  name: Feedzai
+  source: greenhouse  # verified 2026-12-11 — Portugal
+  token: "feedzai"
+  sector: vendor
+  hq_country: PT
+  priority: 3
+  enabled: true
+
+- slug: capco
+  name: Capco
+  source: greenhouse  # verified 2026-12-11 — financial services consulting, ~700 postings worldwide
+  token: "capco"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: pxl_vision
+  name: PXL Vision
+  source: personio  # verified 2026-12-11 — Zurich
+  token: "pxl-vision"
+  sector: tech
+  hq_country: CH
+  priority: 3
+  enabled: true
