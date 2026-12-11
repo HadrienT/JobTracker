@@ -60,9 +60,15 @@ DEFAULT_COLLECTORS: dict[Source, Collector] = {
 
 _PRIORITY_INTERVALS = {2: timedelta(days=1), 3: timedelta(days=7)}
 _BREAKER_HISTORY_DEPTH = 50
-# Sources whose boards each live on a host of their own: a 403 there says nothing
-# about the other boards, where on a shared API it means the whole source is refused.
-_ONE_HOST_PER_BOARD = frozenset({Source.WORKDAY, Source.CUSTOM})
+# How many blocked boards (403/429) end a source's cycle. On a shared API the first one
+# means the whole source is refused. `custom` boards are each another company's site: a
+# wall there says nothing of the next board, so it never ends the cycle. Workday tenants
+# have hosts of their own (`<tenant>.wdN.myworkdayjobs.com`) but sit behind one shared
+# edge: one wall can be a single tenant's, a second in the same cycle is the edge refusing
+# us, and every further request only prolongs the penalty (#21: 70 refused requests a run
+# for nine days, while the one or two tenants that still answered kept the run `ok`).
+_DEFAULT_BLOCKS_TO_STOP = 1
+_BLOCKS_TO_STOP: Mapping[Source, int | None] = {Source.CUSTOM: None, Source.WORKDAY: 2}
 
 
 @dataclass
@@ -188,14 +194,19 @@ def run_source_cycle(
     totals = _Stats()
     requests_made = 0
     blocked = False
+    blocked_boards = 0
+    blocks_to_stop = _BLOCKS_TO_STOP.get(source, _DEFAULT_BLOCKS_TO_STOP)
     any_attempt_succeeded = False
 
     for board in due:
         try:
             result = collector.fetch(board, session)
-        except SourceBlocked:
+        except SourceBlocked as exc:
             _logger.warning(
-                "collect_source_blocked", source=source.value, company_slug=board.company_slug
+                "collect_source_blocked",
+                source=source.value,
+                company_slug=board.company_slug,
+                detail=str(exc),
             )
             record_run(
                 conn,
@@ -211,8 +222,9 @@ def run_source_cycle(
                 ),
             )
             conn.commit()
-            if source in _ONE_HOST_PER_BOARD:
-                continue  # that wall is one company's: the next board is another site
+            blocked_boards += 1
+            if blocks_to_stop is None or blocked_boards < blocks_to_stop:
+                continue  # that wall may be one company's: the next board is another site
             blocked = True
             break
         except (SourceUnavailable, BoardNotFound, CollectError) as exc:
@@ -293,6 +305,9 @@ def run_source_cycle(
     if callable(close):
         close()
 
+    # Every board refused, even below the stop threshold (the half-open probe is one board):
+    # the source is walled off, and an `error` here would close the breaker again.
+    blocked = blocked or (blocked_boards > 0 and not any_attempt_succeeded)
     aggregate_status = _aggregate_status(blocked, any_attempt_succeeded, totals, bool(due))
     aggregate = _make_run(
         run_id, source, None, now, totals, requests_made, status=aggregate_status, error_kind=None

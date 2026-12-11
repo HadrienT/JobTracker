@@ -232,6 +232,81 @@ def test_a_blocked_board_of_a_per_host_source_does_not_stop_the_others(
     assert [r["company_slug"] for r in blocked] == ["acme"]
 
 
+def _workday_cycle(
+    store_conn: sqlite3.Connection,
+    collector: _FakeCollector,
+    slugs: tuple[str, ...],
+    *,
+    taxonomy: Taxonomy,
+    geo: GeoIndex,
+    profile: Profile,
+) -> SourceRun:
+    ctx = CycleContext(
+        sources_config=build_sources_config(
+            {"defaults": {"jitter_s": [0, 0]}, "sources": {"workday": {"enabled": True}}}
+        ),
+        taxonomy=taxonomy,
+        geo=geo,
+        profile=profile,
+        user_agent="JobTracker-Test/1.0",
+        collectors={Source.WORKDAY: collector},
+    )
+    boards = [make_board(company_slug=s, source=Source.WORKDAY, priority=1) for s in slugs]
+    return run_source_cycle(store_conn, Source.WORKDAY, boards, ctx=ctx)
+
+
+def _ok_workday(slug: str) -> tuple[RawPosting, ...]:
+    return (_raw(slug, "1", source=Source.WORKDAY),)
+
+
+def test_one_refused_workday_tenant_does_not_stop_the_others(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    # A single wall can be that tenant's own.
+    collector = _FakeCollector(
+        source=Source.WORKDAY,
+        postings_by_board={"beta": _ok_workday("beta")},
+        raise_by_board={"acme": SourceBlocked("403")},
+    )
+
+    run = _workday_cycle(
+        store_conn, collector, ("acme", "beta"), taxonomy=taxonomy, geo=geo_index, profile=profile
+    )
+
+    assert sorted(collector.calls) == ["acme", "beta"]
+    assert (run.status, run.new) == ("ok", 1)
+
+
+def test_a_second_refused_workday_tenant_ends_the_cycle_as_blocked(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    # Every tenant sits behind Workday's one edge: two walls are the edge refusing us (#21),
+    # and the next tenants are not asked.
+    blocked = {slug: SourceBlocked("429") for slug in ("t1", "t2", "t3", "t4")}
+    collector = _FakeCollector(source=Source.WORKDAY, raise_by_board=dict(blocked))
+
+    run = _workday_cycle(
+        store_conn, collector, tuple(blocked), taxonomy=taxonomy, geo=geo_index, profile=profile
+    )
+
+    assert run.status == "blocked"
+    assert len(collector.calls) == 2
+
+
+def test_a_lone_refused_board_is_a_blocked_cycle(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    # The breaker's half-open probe tries one tenant: refused, the source is still walled
+    # off, and an `error` would close the breaker again.
+    collector = _FakeCollector(source=Source.WORKDAY, raise_by_board={"acme": SourceBlocked("429")})
+
+    run = _workday_cycle(
+        store_conn, collector, ("acme",), taxonomy=taxonomy, geo=geo_index, profile=profile
+    )
+
+    assert run.status == "blocked"
+
+
 def test_a_normalizer_crash_on_one_posting_does_not_lose_the_run(
     store_conn: sqlite3.Connection,
     taxonomy: Taxonomy,

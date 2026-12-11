@@ -30,6 +30,9 @@ _RUN_HISTORY_DEPTH = 6
 _RUN_LOOKBACK = 50
 _OK_STATUSES = frozenset({"ok", "empty"})
 _ERROR_STATUSES = frozenset({"error", "blocked"})
+# Boards refused (403/429) among each board's latest run: from this many, and at least half
+# of the boards with a run, the source is walled off even if its cycles still read `ok`.
+_MIN_BLOCKED_BOARDS = 3
 
 
 class SourceHealth(BaseModel, frozen=True):
@@ -137,7 +140,7 @@ def _one_source_health(
 
     aggregate_runs = [r for r in runs if r.company_slug is None]
     latest = aggregate_runs[0] if aggregate_runs else runs[0]
-    alert_kind = _detect_alert(aggregate_runs, empty_runs_before_alert)
+    alert_kind = _detect_alert(aggregate_runs, empty_runs_before_alert) or _detect_blocked(runs)
     status = "degraded" if alert_kind else "ok"
 
     health = SourceHealth(
@@ -168,8 +171,28 @@ def _board_counts(runs: list[SourceRun]) -> tuple[int, int]:
     return ok, error
 
 
+def _detect_blocked(runs: list[SourceRun]) -> str | None:
+    """`boards_blocked` when most boards' latest run was refused — `runs` newest first.
+
+    A source whose boards each sit on their own host (`custom`, Workday below its stop
+    threshold) keeps an `ok` cycle while most of them answer 403/429: the aggregate row
+    alone never shows it (#21).
+    """
+    latest_status: dict[str, str] = {}
+    for run in runs:
+        if run.company_slug is not None:
+            latest_status.setdefault(run.company_slug, run.status)
+    blocked = sum(1 for status in latest_status.values() if status == "blocked")
+    if blocked >= _MIN_BLOCKED_BOARDS and blocked * 2 >= len(latest_status):
+        return "boards_blocked"
+    return None
+
+
 def _detect_alert(all_runs: list[SourceRun], empty_runs_before_alert: int) -> str | None:
     aggregate_runs = [run for run in all_runs if run.status != "skipped"]
+    if aggregate_runs and aggregate_runs[0].status == "blocked":
+        # Also while the breaker holds the source back: `skipped` rows are left out above.
+        return "source_blocked"
     recent = aggregate_runs[:empty_runs_before_alert]
     if len(recent) == empty_runs_before_alert and all(r.status == "empty" for r in recent):
         return "source_mute"
