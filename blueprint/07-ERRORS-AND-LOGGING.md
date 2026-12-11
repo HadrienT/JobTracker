@@ -102,6 +102,8 @@ Pour chaque source active :
     si les N derniers runs ont status="empty"       → watchdog_alert(kind="source_mute")
     si aucun run depuis 3 × son intervalle          → watchdog_alert(kind="source_stalled")
     si last_count chute de plus de 80 % vs médiane  → watchdog_alert(kind="volume_drop")
+    if the latest cycle ended `blocked`               → watchdog_alert(kind="source_blocked")
+    if ≥ 3 boards, and at least half, were refused    → watchdog_alert(kind="boards_blocked")
 
 Globalement :
     si aucune offre nouvelle depuis global_stale_hours → watchdog_alert(kind="feed_stale")

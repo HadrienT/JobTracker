@@ -85,6 +85,8 @@ Les quatre alertes de [07-ERRORS-AND-LOGGING.md](../07-ERRORS-AND-LOGGING.md) §
 | `source_stalled` | Aucun run depuis 3 × l'intervalle configuré |
 | `volume_drop` | `last_count` sous 20 % de la médiane glissante des 10 derniers runs |
 | `feed_stale` | Aucune offre nouvelle, toutes sources confondues, depuis `global_stale_hours` |
+| `source_blocked` | The latest non-skipped cycle ended `blocked` (also while the breaker holds it back) |
+| `boards_blocked` | At least 3 boards, and at least half of them, refused (403/429) on their latest run, even under an `ok` cycle (#21) |
 
 `volume_drop` attrape ce que les autres ratent : une source qui passe de 300 à 40
 offres n'est pas vide, donc pas `mute`, mais elle est probablement cassée — un

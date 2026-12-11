@@ -152,6 +152,78 @@ def test_mild_volume_change_is_not_a_drop(store_conn: sqlite3.Connection) -> Non
     assert snapshot.sources[0].status == "ok"
 
 
+def test_a_blocked_cycle_triggers_source_blocked_while_the_breaker_holds_it_back(
+    store_conn: sqlite3.Connection,
+) -> None:
+    sync_companies(store_conn, [make_board(source=Source.WORKDAY, enabled=True)])
+    record_run(store_conn, _run(run_id="r0", source=Source.WORKDAY, started_at=_NOW))
+    blocked_at = datetime(2026, 3, 2, tzinfo=UTC)
+    record_run(
+        store_conn,
+        _run(run_id="r1", source=Source.WORKDAY, status="blocked", started_at=blocked_at),
+    )
+    # The breaker then denies the next cycle: a `skipped` row must not hide the wall.
+    record_run(
+        store_conn,
+        _run(
+            run_id="r2",
+            source=Source.WORKDAY,
+            status="skipped",
+            fetched=0,
+            started_at=datetime(2026, 3, 3, tzinfo=UTC),
+        ),
+    )
+    store_conn.commit()
+
+    snapshot = health_snapshot(store_conn)
+
+    assert (snapshot.sources[0].status, snapshot.sources[0].alert) == (
+        "degraded",
+        "source_blocked",
+    )
+
+
+def _board_runs(store_conn: sqlite3.Connection, statuses: dict[str, str]) -> None:
+    sync_companies(
+        store_conn,
+        [make_board(company_slug=slug, source=Source.CUSTOM, enabled=True) for slug in statuses],
+    )
+    for slug, status in statuses.items():
+        record_run(
+            store_conn,
+            _run(
+                run_id="r1", source=Source.CUSTOM, company_slug=slug, status=status, started_at=_NOW
+            ),
+        )
+    # The cycle itself reads `ok`: one board still answered.
+    record_run(store_conn, _run(run_id="r1", source=Source.CUSTOM, started_at=_NOW))
+    store_conn.commit()
+
+
+def test_most_boards_refused_under_an_ok_cycle_triggers_boards_blocked(
+    store_conn: sqlite3.Connection,
+) -> None:
+    _board_runs(store_conn, {"a": "blocked", "b": "blocked", "c": "blocked", "d": "ok"})
+
+    snapshot = health_snapshot(store_conn)
+
+    assert (snapshot.sources[0].status, snapshot.sources[0].alert) == (
+        "degraded",
+        "boards_blocked",
+    )
+
+
+def test_a_few_refused_boards_among_many_are_not_an_alert(
+    store_conn: sqlite3.Connection,
+) -> None:
+    statuses = {f"ok{i}": "ok" for i in range(6)} | {"a": "blocked", "b": "blocked", "c": "blocked"}
+    _board_runs(store_conn, statuses)
+
+    snapshot = health_snapshot(store_conn)
+
+    assert snapshot.sources[0].status == "ok"
+
+
 def test_boards_ok_and_boards_error_count_the_latest_run_per_company(
     store_conn: sqlite3.Connection,
 ) -> None:
