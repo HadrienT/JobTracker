@@ -96,6 +96,7 @@ Rien n'exige le collecteur. Une offre vue sur LinkedIn, un mail de recruteur, un
 |---|---|
 | `app add --company C --title T [--location L] [--url U] [--text F\|-] [--attach cv.pdf …] [--date D] [--note N]` | `--text` : le texte collé, mis en page en PDF ; `--url` seul : la page imprimée en PDF par Chromium ; une URL déjà collectée bascule sur l'offre |
 | `app add --posting <id>` | depuis une offre collectée : même chemin que le feed |
+| `app add --url U` (nothing else) | the offer is read off its page: LinkedIn's guest page (any link shape: `/jobs/view/…`, `?currentJobId=…`), else the page's schema.org `JobPosting` JSON-LD, else its OpenGraph title. Company, title and location are filled in (typed-in flags win); LinkedIn's text is typeset to PDF (its page prints under a sign-in wall), other pages are printed, typeset if printing fails. `collect/offer_page.py`, 2026-12-13 |
 | `app status <id> interview\|offer\|rejected\|withdrawn [--date] [--reason]` | un pas d'historique |
 | `app list [--open] [--status S] [--company X]` · `app show <id>` | `--open` applique la règle des 5 mois |
 | `app edit` · `app link <id> <posting\|none>` · `app attach <id> fichiers…` · `app pdf <id> [--url\|--text]` · `app rm <id> --yes` | |

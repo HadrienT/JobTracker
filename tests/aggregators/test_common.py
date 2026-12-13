@@ -69,6 +69,16 @@ def test_a_known_employer_resolves_onto_the_registry_slug() -> None:
     assert index.resolve("jane_street") == ("jane_street", "Jane Street")
 
 
+def test_spacing_and_aliases_still_match_exactly() -> None:
+    index = EmployerIndex(
+        [make_board(company_slug="jpmorgan", company_name="J.P. Morgan")],
+        aliases={"jpmorganchase": "jpmorgan"},
+    )
+    assert index.resolve("JPMorgan") == ("jpmorgan", "J.P. Morgan")  # spacing only
+    assert index.resolve("JPMorganChase") == ("jpmorgan", "J.P. Morgan")  # the alias
+    assert index.resolve("JPMorgan Asset") == ("jpmorgan_asset", "JPMorgan Asset")  # no prefix
+
+
 def test_the_resolver_rewrites_the_slug_but_leaves_an_ats_posting_alone() -> None:
     resolve = resolver([make_board(company_slug="jane_street", company_name="Jane Street")])
     aggregator = _raw(company_name="Jane Street Ltd", company_slug="jane_street_ltd")

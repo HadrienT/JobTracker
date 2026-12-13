@@ -1,6 +1,7 @@
 """`runtime.scheduler.run_source_cycle` contract tests — blueprint/wp/WP08-runtime.md §3, §7."""
 
 import sqlite3
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
@@ -8,7 +9,7 @@ import pytest
 
 from factories_store import make_board
 from jobtracker.collect.http import HttpSession, build_sources_config
-from jobtracker.core.clock import utc_now
+from jobtracker.core.clock import freeze, utc_now
 from jobtracker.core.enums import Source
 from jobtracker.core.errors import SourceBlocked, SourceUnavailable
 from jobtracker.core.geo import GeoIndex
@@ -423,3 +424,102 @@ def _run_row(started_at: datetime) -> SourceRun:
         status="empty",
         error_kind=None,
     )
+
+
+# --- aggregators: postings that outlive their search, descriptions read once (WP13 §8) --------
+
+
+@dataclass
+class _ReusingCollector(_FakeCollector):
+    known: dict[str, str] = field(default_factory=dict)
+
+    def with_known_descriptions(self, known: Mapping[str, str]) -> "_ReusingCollector":
+        self.known = dict(known)
+        return self
+
+
+def _aggregator_ctx(
+    collector: _FakeCollector, *, taxonomy: Taxonomy, geo: GeoIndex, profile: Profile
+) -> CycleContext:
+    sources_config = build_sources_config(
+        {"defaults": {"jitter_s": [0, 0]}, "sources": {"linkedin": {"enabled": True}}}
+    )
+    return CycleContext(
+        sources_config=sources_config,
+        taxonomy=taxonomy,
+        geo=geo,
+        profile=profile,
+        user_agent="JobTracker-Test/1.0",
+        collectors={Source.LINKEDIN: collector},
+    )
+
+
+def _search_board() -> Board:
+    return make_board(company_slug="linkedin:quant", source=Source.LINKEDIN, priority=1)
+
+
+def _li(job_id: str, **overrides: object) -> RawPosting:
+    return _raw(
+        "acme",
+        job_id,
+        source=Source.LINKEDIN,
+        company_name="Acme",
+        title_raw=f"Quant Developer {job_id}",
+        content_hash=f"li-{job_id}",
+        fetched_at=utc_now(),  # what the store records as last seen
+        **overrides,
+    )
+
+
+def test_an_aggregator_posting_unlisted_for_three_weeks_is_closed(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    collector = _FakeCollector(source=Source.LINKEDIN)
+    ctx = _aggregator_ctx(collector, taxonomy=taxonomy, geo=geo_index, profile=profile)
+    start = datetime(2026, 12, 1, tzinfo=UTC)
+    with freeze(start):
+        collector.postings_by_board = {"linkedin:quant": (_li("1"), _li("2"))}
+        run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx)
+
+    with freeze(start + timedelta(days=10)):
+        collector.postings_by_board = {"linkedin:quant": (_li("1"),)}
+        run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx)
+    assert _active(store_conn) == {"1": 1, "2": 1}  # ten days unlisted proves nothing yet
+
+    with freeze(start + timedelta(days=22)):
+        collector.postings_by_board = {"linkedin:quant": (_li("1"),)}
+        run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx)
+    assert _active(store_conn) == {"1": 1, "2": 0}
+
+
+def test_a_blocked_aggregator_cycle_closes_nothing(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    collector = _FakeCollector(source=Source.LINKEDIN)
+    ctx = _aggregator_ctx(collector, taxonomy=taxonomy, geo=geo_index, profile=profile)
+    start = datetime(2026, 12, 1, tzinfo=UTC)
+    with freeze(start):
+        collector.postings_by_board = {"linkedin:quant": (_li("1"),)}
+        run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx)
+    collector.raise_by_board = {"linkedin:quant": SourceBlocked("429")}
+    with freeze(start + timedelta(days=40)):
+        run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx)
+    assert _active(store_conn) == {"1": 1}
+
+
+def test_a_reusing_collector_gets_the_stored_descriptions(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    collector = _ReusingCollector(
+        source=Source.LINKEDIN,
+        postings_by_board={"linkedin:quant": (_li("1", description_raw="C++ pricing engine."),)},
+    )
+    ctx = _aggregator_ctx(collector, taxonomy=taxonomy, geo=geo_index, profile=profile)
+    run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx)
+    run_source_cycle(store_conn, Source.LINKEDIN, [_search_board()], ctx=ctx, force=True)
+    assert "C++ pricing engine." in collector.known["1"]
+
+
+def _active(conn: sqlite3.Connection) -> dict[str, int]:
+    rows = conn.execute("SELECT source_job_id, is_active FROM postings WHERE source = 'linkedin'")
+    return {str(r["source_job_id"]): int(r["is_active"]) for r in rows}

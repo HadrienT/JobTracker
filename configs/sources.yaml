@@ -24,7 +24,7 @@ sources:
   adzuna: { interval_min: 720, enabled: false } # WP13 — official API, needs a key
   efinancialcareers: { interval_min: 720, enabled: false, jitter_s: [20, 90] } # WP13
   wttj: { interval_min: 720, enabled: false, jitter_s: [20, 90] } # WP13
-  linkedin: { interval_min: 720, enabled: false, jitter_s: [20, 90] } # WP13
+  linkedin: { interval_min: 720, enabled: true, jitter_s: [20, 90] } # WP13 §8: logged out, enabled by the maintainer 2026-12-13; still behind JT_AGGREGATORS_ENABLED
   indeed: { interval_min: 720, enabled: false, jitter_s: [20, 90] } # WP13
 
 watchdog:

@@ -1,5 +1,6 @@
 """`jobtracker import-applications` end to end, on a fictional history — WP21 §3."""
 
+import os
 import sqlite3
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -50,6 +51,11 @@ def history(tmp_path: Path) -> Path:
     folder.mkdir(parents=True)
     (folder / "1.png").write_bytes(b"png")
     (folder / "CV.pdf").write_bytes(b"pdf")
+    # The folder's date is its files' mtime, and a row pairs with a folder only within 31
+    # days: files written "today" stopped pairing with the 2026-10-07 row a month later.
+    applied = datetime(2026, 10, 7, 12, tzinfo=UTC).timestamp()
+    for path in folder.iterdir():
+        os.utime(path, (applied, applied))
     return tmp_path
 
 

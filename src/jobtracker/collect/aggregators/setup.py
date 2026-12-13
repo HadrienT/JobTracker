@@ -17,6 +17,7 @@ from jobtracker.collect.aggregators.common import resolver
 from jobtracker.collect.aggregators.efinancialcareers import EfcCollector
 from jobtracker.collect.aggregators.impersonation import CurlCffiClient
 from jobtracker.collect.aggregators.indeed import IndeedCollector
+from jobtracker.collect.aggregators.linkedin import LinkedInCollector
 from jobtracker.collect.base import AggregatorSetup, Collector
 from jobtracker.collect.http import HttpClient
 from jobtracker.core.config import load_yaml
@@ -43,9 +44,8 @@ def _pseudo_boards(source: Source, block: Mapping[str, Any]) -> list[Board]:
             raise ConfigError(f"aggregators.yaml: {source.value} query {i} needs a 'what'")
         extra = {**shared, **{k: str(v) for k, v in query.items() if k != "what"}}
         country = extra.get("country") or extra.get("domain", "").split(".")[0] or ""
-        key = _SLUG.sub("-", f"{query['what']}-{extra.get('where', '')}-{country}".lower()).strip(
-            "-"
-        )
+        place = extra.get("where") or extra.get("location", "")
+        key = _SLUG.sub("-", f"{query['what']}-{place}-{country}".lower()).strip("-")
         boards.append(
             Board(
                 company_slug=f"{source.value}:{key}",
@@ -68,7 +68,6 @@ def build(
     config_path: Path,
     adzuna_app_id: str | None,
     adzuna_app_key: str | None,
-    linkedin_cookie: str | None,
 ) -> AggregatorSetup:
     config = load_yaml(config_path)
     collectors: dict[Source, Collector] = {}
@@ -90,15 +89,27 @@ def build(
     factories[Source.INDEED] = CurlCffiClient
     boards += _pseudo_boards(Source.INDEED, config.get("indeed", {}))
 
-    if _has(linkedin_cookie):
-        _logger.warning(
-            "aggregator_not_implemented",
-            source="linkedin",
-            reason="robots.txt disallows /jobs-guest/; not collected",
-        )
+    # Logged out, no cookie: nothing here can cost an account (WP13 §8).
+    collectors[Source.LINKEDIN] = LinkedInCollector()
+    factories[Source.LINKEDIN] = CurlCffiClient
+    boards += _pseudo_boards(Source.LINKEDIN, config.get("linkedin", {}))
+
     return AggregatorSetup(
         collectors=collectors,
         boards=boards,
         client_factories=factories,
-        resolve_employer=resolver(registry_boards),
+        resolve_employer=resolver(registry_boards, _aliases(config_path.parent)),
     )
+
+
+def _aliases(configs_dir: Path) -> dict[str, str]:
+    """`company_aliases.yaml` as variant → canonical; absent file = no aliases."""
+    path = configs_dir / "company_aliases.yaml"
+    if not path.is_file():
+        return {}
+    mapping: dict[str, str] = {}
+    for canonical, variants in load_yaml(path).items():
+        mapping[str(canonical)] = str(canonical)
+        for variant in variants or []:
+            mapping[str(variant)] = str(canonical)
+    return mapping

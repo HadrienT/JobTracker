@@ -172,3 +172,37 @@ la liste du §1 et ce qui existe.
 2. `enabled: true` par source dans `sources.yaml` (toutes livrées à `false`).
 
 Une clé absente = collecteur **non enregistré**, jamais une exception.
+
+---
+
+## 8. LinkedIn, logged out (2026-12-13)
+
+The maintainer decided to collect LinkedIn after all ([decisions.md](../decisions.md)
+ADR-014): the board is too large to ignore, and the guest route puts no account at risk.
+`collect/aggregators/linkedin.py`, verified against the live site on 2026-12-13.
+
+| | |
+|---|---|
+| Search | `GET /jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=…&location=…&f_TPR=r604800&start=0,10,…`: an HTML fragment of 10 `<li>` cards (`data-entity-urn="urn:li:jobPosting:<id>"`, `base-search-card__title`, `__subtitle`, `job-search-card__location`, `<time datetime>`) |
+| Posting | `GET /jobs-guest/jobs/api/jobPosting/<id>`: `topcard__title`, `topcard__org-name-link`, `topcard__flavor--bullet` (place), `show-more-less-html__markup` (description, HTML), `description__job-criteria-item` (seniority, employment type, function, industries) |
+| No JSON | Neither page carries JSON or JSON-LD: parsed by class name. A fragment with cards but none parsed, or a posting page without title/company/description, raises `SourceSchemaChanged` |
+| Client | `curl_cffi` (`CurlCffiClient`), as for Indeed. **No account, no cookie**: `JT_LINKEDIN_COOKIE` is gone |
+| `robots.txt` | Not consulted: it disallows `/jobs-guest/`, and the maintainer overrode §3.4 for this source |
+| Cost | `configs/aggregators.yaml`: 4 queries × (`max_pages: 1` search page + at most `max_details: 5` posting pages, for a title the prefilter keeps and a posting not already stored with its description), so ≤ 24 requests, ~20 min a pass at the 20-90 s jitter, two passes a day (`interval_min: 720`). **Rate limit observed**: on 2026-12-13 the guest endpoints answered 429 with an IP-wide JavaScript challenge after about five requests in an hour (probes a few seconds apart). The real ceiling is unknown: widen the queries only once `/health` shows passes that finish |
+| Block | 403/429 or a challenge page → `SourceBlocked`, the breaker opens, nothing is retried this cycle. No escalation to a browser, no account, no rotation |
+| Locks | `enabled: true` in `sources.yaml` since 2026-12-13; `JT_AGGREGATORS_ENABLED=true` is still required |
+
+Two things this added outside the package:
+
+- **Aggregator postings expire.** `deactivate_missing` keys on the board, and an aggregator
+  files its postings under their employer, not under the search's pseudo-board, so it never
+  closed one. After a cycle that listed something, `store.postings.deactivate_unseen` closes
+  the source's postings not listed for 21 days (`runtime.scheduler.AGGREGATOR_POSTING_TTL`).
+- **Descriptions are read once.** `collect.base.ReusesDescriptions`: the runtime hands the
+  stored descriptions to any aggregator collector that declares it, without importing the
+  package (D10).
+- **Employer matching** also tries the space-free name and `configs/company_aliases.yaml`:
+  LinkedIn's "JPMorganChase" lands on the registry's `jpmorgan`.
+
+The same guest page serves `jobtracker app add --url <linkedin link>` (WP21): one request,
+outside the collection lock, because the maintainer asked for that page.

@@ -53,7 +53,6 @@ def test_settings_optional_secrets_default_to_none(
     settings = load_settings(env_file=None)
     assert settings.adzuna_app_id is None
     assert settings.adzuna_app_key is None
-    assert settings.linkedin_cookie is None
 
 
 def test_missing_required_variable_fails_startup_naming_the_field(

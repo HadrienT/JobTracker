@@ -86,23 +86,40 @@ def slugify_employer(name: str) -> str:
 
 
 class EmployerIndex:
-    """The registry's companies, keyed by normalized name and by slug."""
+    """The registry's companies, keyed by normalized name and by slug.
 
-    def __init__(self, boards: Iterable[Board]) -> None:
+    A second, space-free key catches "JPMorganChase" against "J.P. Morgan Chase", and
+    `aliases` (`configs/company_aliases.yaml`, variant → canonical, both space-free) the
+    names that differ by more than spacing: LinkedIn's "JPMorganChase" is the registry's
+    "J.P. Morgan". Still exact matching: no edit distance, no prefix.
+    """
+
+    def __init__(self, boards: Iterable[Board], aliases: Mapping[str, str] | None = None) -> None:
+        self._aliases = dict(aliases or {})
         self._by_key: dict[str, tuple[str, str]] = {}
+        self._by_squashed: dict[str, tuple[str, str]] = {}
         for board in boards:
             target = (board.company_slug, board.company_name)
-            self._by_key.setdefault(normalize_name(board.company_name), target)
-            self._by_key.setdefault(normalize_name(board.company_slug.replace("_", " ")), target)
+            for key in (board.company_name, board.company_slug.replace("_", " ")):
+                normalized = normalize_name(key)
+                self._by_key.setdefault(normalized, target)
+                self._by_squashed.setdefault(self._squash(normalized), target)
+
+    def _squash(self, normalized: str) -> str:
+        squashed = normalized.replace(" ", "")
+        return self._aliases.get(squashed, squashed)
 
     def resolve(self, name: str) -> tuple[str, str]:
         """(slug, name): the registry's when it is the same company, a derived slug otherwise."""
-        hit = self._by_key.get(normalize_name(name))
+        normalized = normalize_name(name)
+        hit = self._by_key.get(normalized) or self._by_squashed.get(self._squash(normalized))
         return hit if hit is not None else (slugify_employer(name), name)
 
 
-def resolver(boards: Iterable[Board]) -> "EmployerResolver":
-    return EmployerResolver(EmployerIndex(boards))
+def resolver(
+    boards: Iterable[Board], aliases: Mapping[str, str] | None = None
+) -> "EmployerResolver":
+    return EmployerResolver(EmployerIndex(boards, aliases))
 
 
 class EmployerResolver:

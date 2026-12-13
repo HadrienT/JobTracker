@@ -182,10 +182,11 @@ def test_every_source_has_a_collector_or_is_marked_unimplemented() -> None:
     try:
         from jobtracker.collect.aggregators.setup import build
 
-        covered |= {Source.ADZUNA, Source.EFC, Source.INDEED}
-        assert build  # the aggregators package is present, so its three collectors count
+        covered |= {Source.ADZUNA, Source.EFC, Source.INDEED, Source.LINKEDIN}
+        assert build  # the aggregators package is present, so its collectors count
     except ModuleNotFoundError:
-        covered |= {Source.ADZUNA, Source.EFC, Source.INDEED}  # deletable package (WP13 §6)
+        # deletable package (WP13 §6)
+        covered |= {Source.ADZUNA, Source.EFC, Source.INDEED, Source.LINKEDIN}
     missing = set(Source) - covered
     assert not missing, f"no collector and not marked unimplemented: {sorted(missing)}"
     assert not (set(DEFAULT_COLLECTORS) & UNIMPLEMENTED_SOURCES), "marked unimplemented yet wired"

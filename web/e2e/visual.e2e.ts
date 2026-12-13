@@ -26,9 +26,12 @@ for (const theme of THEMES) {
     // Hover state and the tooltip portal must not leak into the reference image.
     await page.mouse.move(0, 0)
 
+    // Soft: one run reports every stale baseline, not just the first.
     for (const index of [0, 1, 2]) {
-      await expect(rows.nth(index)).toHaveScreenshot(`row-${String(index)}-${theme}.png`)
+      await expect.soft(rows.nth(index)).toHaveScreenshot(`row-${String(index)}-${theme}.png`)
     }
-    await expect(page.getByRole('complementary', { name: 'Filters' })).toHaveScreenshot(`filters-${theme}.png`)
+    await expect
+      .soft(page.getByRole('complementary', { name: 'Filters' }))
+      .toHaveScreenshot(`filters-${theme}.png`)
   })
 }

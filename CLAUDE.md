@@ -50,7 +50,7 @@ schema-constrained decoding.
 | `just llm-review` | the LLM **reviews all postings** and corrects salary, locations, seniority, visa, PhD, deadline; each correction requires a quotation found in the text; `--dry-run` writes nothing, `--limit N`, `--report f.jsonl` (`blueprint/wp/WP19-llm-review.md`) |
 | `just llm-revert --field F` | cancels the LLM's corrections on a field: previous value restored, score recomputed, posting reread |
 | `just import-applications <csv> <folder>` | application history: CSV export of the Sheet + `Company/Position/` folder (screenshots, CV sent) → `applications` table, attachments copied under `data/career/`; dry-run by default, `--apply`, `--report f.jsonl` (`blueprint/wp/WP21-applications.md`) |
-| `just app …` | **manual** applications, without the pipeline: `app add --company X --title Y --url U` (or `--text posting.txt`, `--posting <id>`, `--attach cv.pdf`), `app status <id> interview`, `app list --open` (5 months without news = abandoned, nothing is stored), `app show/edit/link/attach/pdf/rm`; `app adopt-feed --apply` takes over the statuses set in the feed before WP21 |
+| `just app …` | **manual** applications, without the pipeline: `app add --url U` alone reads company/title/location off the page (LinkedIn included) and archives the offer PDF; or `--company X --title Y` (or `--text posting.txt`, `--posting <id>`, `--attach cv.pdf`), `app status <id> interview`, `app list --open` (5 months without news = abandoned, nothing is stored), `app show/edit/link/attach/pdf/rm`; `app adopt-feed --apply` takes over the statuses set in the feed before WP21 |
 | `just app cv …` | the CV registry (`blueprint/wp/WP22-cvs.md`): `app cv list`, `add <pdf> --label v3`, `label <id> <name> [--pin\|--unpin]`, `set <application> <cv\|none>`; `backfill` links applications to the CV in their folder, dry-run by default, `--apply`, `--report f.jsonl` |
 | `just backup` | hot backup of `./data/jobtracker.db` and archive of `./data/career` in `./backups` |
 | `just timers-install` / `timers-remove` | collection 3×/day + daily backup, **user** systemd timers (`deploy/local/`) |
@@ -125,7 +125,7 @@ quiet carries a counter, and the absence of results triggers a technical alert, 
 
 ## Fragile sources: non-negotiable rule
 
-LinkedIn, Indeed and the like are collected in the **last work package**, isolated in
+LinkedIn (logged out, no account: ADR-014), Indeed and the like are collected in the **last work package**, isolated in
 `collect/aggregators/`, behind a configuration switch, and **the system must remain fully
 functional with these sources disabled**. Their terms forbid scraping and their anti-bot
 protection is aggressive: they would become the project's number one maintenance burden. They

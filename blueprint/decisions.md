@@ -216,3 +216,28 @@ qu'une table et une passe.
   rapport, pour une recherche qui ne regarde qu'un pays.
 - *LinkedIn comme source de la piste* : écarté par le mainteneur, pour ne pas risquer son compte
   personnel (et ADR-012 tient toujours).
+
+---
+
+## ADR-014 — LinkedIn is collected logged out, despite its robots.txt
+
+**Decision (maintainer, 2026-12-13).** LinkedIn is collected through its public guest search
+(`jobs-guest/jobs/api/seeMoreJobPostings/search`) and its guest posting pages, **with no
+account and no cookie**, although its `robots.txt` disallows `/jobs-guest/`. This lifts, for
+LinkedIn only, the rule of WP13 §3.4 that `robots.txt` is respected. Details in
+[wp/WP13-aggregators.md](wp/WP13-aggregators.md) §8.
+
+**Why.** The board is too large to keep ignoring, and the logged-out route exposes no account:
+the 2026-10-20 refusal was about the maintainer's personal account (ADR-013).
+
+**What stays.** Everything else of ADR-012: isolated in `collect/aggregators/`, behind
+`JT_AGGREGATORS_ENABLED`, a 20-90 s jitter, two passes a day, targeted queries, and a block
+treated as a stop (breaker open, no retry, no escalation).
+
+**Rejected.**
+- *A throwaway account with simulated human browsing*: creating a fake profile to read data
+  behind a login and disguising the traffic to get past the anti-bot is the conduct that cost
+  hiQ its case against LinkedIn (2022). Nor would it protect the real account, since LinkedIn
+  links accounts by IP and device.
+- *The session cookie of the real account* (`JT_LINKEDIN_COOKIE`, removed): the account risk
+  the maintainer declined.

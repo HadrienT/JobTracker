@@ -209,7 +209,7 @@ def test_sources_config_loads_the_real_file() -> None:
     assert config.defaults.max_requests_per_run == 200
     assert config.is_enabled("greenhouse") is True
     assert config.is_enabled("workday") is True
-    assert config.is_enabled("linkedin") is False
+    assert config.is_enabled("indeed") is False
     assert config.for_source("workday").max_requests_per_run == 20000
     assert config.for_source("workday").jitter_s == (2.0, 5.0)
     assert config.empty_runs_before_alert == 3

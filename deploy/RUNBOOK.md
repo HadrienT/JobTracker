@@ -188,7 +188,6 @@ bundle du front : `/config.js` ne contient que l'URL de l'API).
 |---|---|---|
 | `CLOUDFLARE_TUNNEL_TOKEN` | `.env` | Zero Trust → tunnel → *Refresh token* → `.env` → `./scripts/deploy.sh` |
 | `JT_ADZUNA_APP_KEY` | `.env` | régénérer chez Adzuna → `.env` → `docker compose -f docker-compose.prod.yml up -d collector` |
-| `JT_LINKEDIN_COOKIE` | `.env` | inutilisé (LinkedIn n'est pas collecté, cf. WP13 §7) |
 
 Après une rotation, vérifier qu'aucun secret n'a fui dans les logs :
 `docker compose -f docker-compose.prod.yml logs | grep -iE 'app_key|token|cookie'` ne doit rien renvoyer.

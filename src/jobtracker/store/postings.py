@@ -10,6 +10,7 @@ import json
 import sqlite3
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 from itertools import groupby
@@ -1043,6 +1044,19 @@ def count_active_by_company(conn: sqlite3.Connection) -> dict[str, int]:
         "WHERE is_canonical = 1 AND is_active = 1 GROUP BY company_slug"
     ).fetchall()
     return {row["company_slug"]: row["n"] for row in rows}
+
+
+def deactivate_unseen(conn: sqlite3.Connection, source: Source, *, before: datetime) -> int:
+    """Deactivate the postings of `source` last listed before `before`.
+
+    For aggregators, whose searches list each employer's postings under the search's
+    pseudo-board: `deactivate_missing` keys on the board and never reaches them.
+    """
+    cursor = conn.execute(
+        "UPDATE postings SET is_active = 0 WHERE source = ? AND is_active = 1 AND last_seen_at < ?",
+        (source.value, before.isoformat()),
+    )
+    return cursor.rowcount
 
 
 def deactivate_missing(
