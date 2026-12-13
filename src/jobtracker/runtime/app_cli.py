@@ -64,6 +64,10 @@ from jobtracker.store.schema import MIGRATIONS_DIR
 CONFIGS_DIR = Path(__file__).resolve().parents[3] / "configs"
 
 
+# A printed A4 page with any text on it weighs tens of KB; an empty one about 1 KB.
+_BLANK_PDF_BYTES = 4096
+
+
 class _Fail(Exception):
     """A usage error: printed, exit code 2."""
 
@@ -149,7 +153,11 @@ def _archive_offer(
         if url is not None:
             try:
                 with BrowserClient() as browser:
-                    write_pdf(browser.print_pdf(url), target)
+                    printed = browser.print_pdf(url)
+                if len(printed) < _BLANK_PDF_BYTES:
+                    # A client-rendered page (Workday) can print before it draws: one empty page.
+                    raise RenderError(f"the printed page is blank ({len(printed)} bytes)")
+                write_pdf(printed, target)
                 return f"offer archived (printed from the page) → {target}"
             except (RenderError, CollectError):
                 if fallback is None:
