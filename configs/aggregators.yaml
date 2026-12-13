@@ -8,8 +8,6 @@
 # breaker and watchdog need no special case.
 #
 # Not implemented, on purpose:
-#   linkedin — its robots.txt disallows /jobs-guest/, its only programmatic
-#              endpoint, and the blueprint requires robots.txt to be respected.
 #   wttj     — the listing loads its results client-side (Algolia); nothing to
 #              parse in the page, and no stable public contract found.
 
@@ -32,3 +30,17 @@ efinancialcareers: # JSON search API behind the site — verified live
 indeed: # unverified against the live site — see collect/aggregators/indeed.py
   queries:
     - { domain: uk.indeed.com, what: "quantitative developer", where: "London" }
+
+linkedin: # logged out, no account — collect/aggregators/linkedin.py, WP13 §8
+  # Per query: max_pages search fragments of 10 cards, then one detail request per
+  # relevant title not yet stored, at most max_details. The guest endpoints answered 429
+  # (an IP-wide JS challenge) after a handful of requests on 2026-12-13: start small,
+  # ~24 requests a pass, and widen only once /health shows passes that finish.
+  max_pages: 1
+  max_details: 5
+  f_TPR: r604800 # posted in the past week; with two passes a day nothing is missed
+  queries:
+    - { what: "quantitative developer", location: "London, England, United Kingdom" }
+    - { what: "quantitative developer", location: "Switzerland" }
+    - { what: "C++ developer", location: "Switzerland" }
+    - { what: "quantitative developer", location: "Paris, Île-de-France, France" }

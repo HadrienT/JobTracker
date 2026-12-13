@@ -33,7 +33,6 @@ argument.
 | `JT_USER_AGENT` | `JobTracker/0.1 (+contact)` | En-tête honnête. **Ne pas usurper un navigateur sur un ATS officiel** |
 | `JT_HTTP_TIMEOUT_S` | `20` | |
 | `JT_AGGREGATORS_ENABLED` | `false` | **L'interrupteur de WP13.** Défaut `false`, et il le reste |
-| `JT_LINKEDIN_COOKIE` | — | Secret. Si absent, le collecteur LinkedIn se déclare indisponible, il ne plante pas |
 | `JT_ADZUNA_APP_ID` / `JT_ADZUNA_APP_KEY` | — | API d'agrégation légale, voir [11-SOURCES.md](11-SOURCES.md) §5 |
 
 Toute variable est préfixée `JT_`. Sans exception — c'est ce qui permet de faire

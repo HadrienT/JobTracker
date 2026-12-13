@@ -16,6 +16,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import httpx
+
 from jobtracker.api.tracking import (
     OFFER_PDF,
     adopt_attached_cv,
@@ -32,6 +34,7 @@ from jobtracker.career.lifecycle import is_abandoned, is_open
 from jobtracker.career.names import alias_map, company_key
 from jobtracker.career.offer import OfferSheet, write_offer_pdf, write_pdf
 from jobtracker.collect.browser import BrowserClient
+from jobtracker.collect.offer_page import OfferPage, parse_offer_page
 from jobtracker.collect.registry import load_registry
 from jobtracker.core.clock import utc_now
 from jobtracker.core.config import Settings, load_settings, load_yaml
@@ -39,6 +42,8 @@ from jobtracker.core.db import apply_migrations, connect
 from jobtracker.core.enums import ApplicationOrigin, ApplicationStatus, CvSource
 from jobtracker.core.errors import CollectError, RenderError
 from jobtracker.core.models import Application, Cv
+from jobtracker.normalize.text import html_to_text
+from jobtracker.runtime.aggregator_loader import linkedin_job_url, read_linkedin_offer
 from jobtracker.runtime.applications import adopt_feed_statuses, registry_keys
 from jobtracker.runtime.cv_backfill import apply_backfill, plan_backfill
 from jobtracker.store.applications import (
@@ -125,19 +130,52 @@ def _company_slug(name: str) -> str | None:
     return registry_keys(boards, aliases).get(company_key(name, aliases))
 
 
-def _archive_offer(target: Path, *, sheet: OfferSheet | None, url: str | None, today: date) -> str:
-    """Write the offer PDF from typed-in text if any, else by printing the live page."""
+def _archive_offer(
+    target: Path,
+    *,
+    sheet: OfferSheet | None,
+    url: str | None,
+    today: date,
+    fallback: OfferSheet | None = None,
+) -> str:
+    """Write the offer PDF from typed-in text if any, else by printing the live page.
+
+    `fallback`, the text read off the page, is typeset when printing it fails.
+    """
     try:
         if sheet is not None:
             write_offer_pdf(sheet, target, archived_on=today)
             return f"offer archived (typeset) → {target}"
         if url is not None:
-            with BrowserClient() as browser:
-                write_pdf(browser.print_pdf(url), target)
-            return f"offer archived (printed from the page) → {target}"
+            try:
+                with BrowserClient() as browser:
+                    write_pdf(browser.print_pdf(url), target)
+                return f"offer archived (printed from the page) → {target}"
+            except (RenderError, CollectError):
+                if fallback is None:
+                    raise
+                write_offer_pdf(fallback, target, archived_on=today)
+                return f"page not printable: offer archived (typeset) → {target}"
     except (RenderError, CollectError) as exc:
         return f"offer NOT archived: {exc} — retry with `jobtracker app pdf`"
     return "no offer archived — give --url or --text (or `jobtracker app pdf` later)"
+
+
+def _read_offer(url: str) -> OfferPage | None:
+    """The offer a link points to: LinkedIn's guest page, else the rendered page's JSON-LD."""
+    try:
+        offer = read_linkedin_offer(url)
+        if offer is not None:
+            return offer
+        with BrowserClient() as browser:
+            response = browser.request("GET", url)
+        if response.status_code != 200:
+            print(f"the page answered {response.status_code}", file=sys.stderr)
+            return None
+        return parse_offer_page(response.text, url=url)
+    except (CollectError, httpx.HTTPError) as exc:
+        print(f"could not read the offer: {exc}", file=sys.stderr)
+        return None
 
 
 def _copy_in(folder: Path, files: list[str]) -> list[Path]:
@@ -233,8 +271,24 @@ def cmd_add(args: argparse.Namespace) -> int:
         raise _Fail(f"no such posting: {args.posting}")
     if row is None and args.url and args.text is None:
         row = _posting_by_url(conn, args.url)
+        canonical = linkedin_job_url(args.url)
+        if row is None and canonical is not None:
+            row = _posting_by_url(conn, canonical)
         if row is not None:
             print(f"this URL is a collected posting: {row.posting_id}", file=sys.stderr)
+    offer = None
+    if row is None and args.url and not (args.company and args.title):
+        offer = _read_offer(args.url)
+        if offer is None or not (args.company or offer.company):
+            raise _Fail(
+                f"could not read the employer and title at {args.url} — "
+                "give --company and --title (and --text with the offer pasted)"
+            )
+        print(
+            f"read from the page ({offer.source}): {offer.company} — {offer.title}"
+            + (f" · {offer.location}" if offer.location else ""),
+            file=sys.stderr,
+        )
     if row is not None:
         tracked = track_posting(
             conn,
@@ -256,16 +310,18 @@ def cmd_add(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
     else:
-        if not (args.company and args.title):
-            raise _Fail("give --posting, a collected --url, or --company and --title")
+        company = args.company or (offer.company if offer else None)
+        title = args.title or (offer.title if offer else None)
+        if not (company and title):
+            raise _Fail("give --posting, a --url, or --company and --title")
         application = manual_application(
-            company=args.company,
-            title=args.title,
-            location=args.location,
+            company=company,
+            title=title,
+            location=args.location or (offer.location if offer else None),
             applied_on=day,
             status=status,
             note=args.note or "",
-            company_slug=_company_slug(args.company),
+            company_slug=_company_slug(company),
             origin=ApplicationOrigin.CLI,
         )
         if args.cv is None:
@@ -274,11 +330,15 @@ def cmd_add(args: argparse.Namespace) -> int:
         conn.commit()
         folder = _folder(settings, application)
         assert folder is not None
-        sheet = None
+        sheet = fallback = None
         if args.text is not None:
             sheet = manual_sheet(application, _read_text(args.text), args.url)
+        elif offer is not None and offer.description_html:
+            read = manual_sheet(application, html_to_text(offer.description_html), offer.url)
+            # LinkedIn's page prints under its sign-in overlay: its text is the better archive.
+            sheet, fallback = (read, None) if offer.source == "linkedin" else (None, read)
         message = _archive_offer(
-            folder / OFFER_PDF, sheet=sheet, url=args.url, today=utc_now().date()
+            folder / OFFER_PDF, sheet=sheet, url=args.url, today=utc_now().date(), fallback=fallback
         )
         print(message, file=sys.stderr)
     if args.note and row is not None:
@@ -545,7 +605,11 @@ def add_app_parser(subparsers: "argparse._SubParsersAction[argparse.ArgumentPars
     add.add_argument("--company")
     add.add_argument("--title")
     add.add_argument("--location")
-    add.add_argument("--url", help="the offer's page: a collected posting, or printed to PDF")
+    add.add_argument(
+        "--url",
+        help="the offer's page: a collected posting, or read for company/title/location "
+        "(LinkedIn included) and archived to PDF",
+    )
     add.add_argument("--text", help="the offer's text (a file, or - for stdin), typeset to PDF")
     add.add_argument("--date", help="YYYY-MM-DD; default today")
     add.add_argument("--status", default="applied")

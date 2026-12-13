@@ -8,22 +8,34 @@ normalizes, never decides cadence — that is `store`, `normalize`, and the
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from jobtracker.collect.http import HttpClient, HttpSession
 from jobtracker.core.enums import Source
 from jobtracker.core.models import Board, CollectResult, RawPosting
 
 # Sources the schema and the API know about but nothing collects — deliberately (WP13 §7):
-# LinkedIn's robots.txt disallows its only programmatic endpoint, and WTTJ loads its
-# listing client-side. Listed so tests/test_discipline.py can tell "forgotten" from "decided".
-UNIMPLEMENTED_SOURCES = frozenset({Source.LINKEDIN, Source.WTTJ})
+# WTTJ loads its listing client-side. Listed so tests/test_discipline.py can tell
+# "forgotten" from "decided".
+UNIMPLEMENTED_SOURCES = frozenset({Source.WTTJ})
 
 
 class Collector(Protocol):
     source: Source
 
     def fetch(self, board: Board, session: HttpSession) -> CollectResult: ...
+
+
+@runtime_checkable
+class ReusesDescriptions(Protocol):
+    """A collector paying one request per description, keyed by `source_job_id` alone.
+
+    The runtime hands it what the store already holds (`collect` has no store access,
+    contract D5), so a posting read in an earlier cycle is not opened again. Named here so
+    the runtime can recognize an aggregator collector without importing its package (D10).
+    """
+
+    def with_known_descriptions(self, known: Mapping[str, str]) -> Collector: ...
 
 
 @dataclass(frozen=True)

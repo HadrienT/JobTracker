@@ -37,7 +37,6 @@ class Settings(BaseSettings):
     aggregators_enabled: bool
     adzuna_app_id: str | None = None
     adzuna_app_key: str | None = None
-    linkedin_cookie: str | None = None
     # The user's application files (WP21 §1); None = `career/` beside the database.
     career_dir: Path | None = None
     # Backups kept of the database and of `career/`, newest first (1 = only the latest).

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import cast
 
 from jobtracker.collect.base import AggregatorSetup
+from jobtracker.collect.offer_page import OfferPage
 from jobtracker.core.config import Settings
 from jobtracker.core.logging import get_logger
 from jobtracker.core.models import Board
@@ -21,6 +22,7 @@ from jobtracker.core.models import Board
 _logger = get_logger(__name__)
 
 _SETUP_MODULE = "jobtracker.collect.aggregators.setup"
+_LINKEDIN_MODULE = "jobtracker.collect.aggregators.linkedin"
 
 
 def load_aggregators(
@@ -45,6 +47,30 @@ def load_aggregators(
         config_path=configs_dir / "aggregators.yaml",
         adzuna_app_id=settings.adzuna_app_id,
         adzuna_app_key=settings.adzuna_app_key,
-        linkedin_cookie=settings.linkedin_cookie,
     )
     return cast(AggregatorSetup, setup)
+
+
+def read_linkedin_offer(url: str) -> OfferPage | None:
+    """A LinkedIn job link's posting (`app add --url`); None if not LinkedIn or package absent.
+
+    One logged-out request, outside the collection lock: the maintainer asked for that one
+    page. Raises the collector's errors (`SourceBlocked`, `SourceSchemaChanged`…).
+    """
+    try:
+        module = importlib.import_module(_LINKEDIN_MODULE)
+    except ModuleNotFoundError as exc:
+        if exc.name is not None and exc.name.startswith("jobtracker.collect.aggregators"):
+            return None
+        raise
+    return cast(OfferPage | None, module.read_offer(url))
+
+
+def linkedin_job_url(url: str) -> str | None:
+    """The canonical `/jobs/view/<id>` form of a LinkedIn job link, as the collector stores it."""
+    try:
+        module = importlib.import_module(_LINKEDIN_MODULE)
+    except ModuleNotFoundError:
+        return None
+    job_id = module.job_id_from_url(url)
+    return f"https://www.linkedin.com/jobs/view/{job_id}" if job_id else None

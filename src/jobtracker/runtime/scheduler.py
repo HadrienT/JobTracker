@@ -26,11 +26,11 @@ from jobtracker.collect.ats.recruitee import RecruiteeCollector
 from jobtracker.collect.ats.smartrecruiters import SmartRecruitersCollector
 from jobtracker.collect.ats.workable import WorkableCollector
 from jobtracker.collect.ats.workday import KnownWorkdaySummary, WorkdayCollector
-from jobtracker.collect.base import Collector
+from jobtracker.collect.base import Collector, ReusesDescriptions
 from jobtracker.collect.custom import CustomCollector, KnownCustomPosting
 from jobtracker.collect.http import HttpClient, PolicedHttpSession, SourcesConfig
 from jobtracker.core.clock import utc_now
-from jobtracker.core.enums import Source, Tier, Track
+from jobtracker.core.enums import AGGREGATOR_SOURCES, Source, Tier, Track
 from jobtracker.core.errors import BoardNotFound, CollectError, SourceBlocked, SourceUnavailable
 from jobtracker.core.geo import GeoIndex
 from jobtracker.core.hashing import content_hash
@@ -41,7 +41,7 @@ from jobtracker.normalize.taxonomy import Taxonomy
 from jobtracker.runtime.breaker import BreakerStatus, compute_state
 from jobtracker.runtime.pipeline import ingest
 from jobtracker.runtime.residual import LlmClientConfig
-from jobtracker.store.postings import deactivate_missing, known_descriptions
+from jobtracker.store.postings import deactivate_missing, deactivate_unseen, known_descriptions
 from jobtracker.store.runs import last_run_at_for_board, recent_runs, record_run
 
 _logger = get_logger(__name__)
@@ -60,6 +60,10 @@ DEFAULT_COLLECTORS: dict[Source, Collector] = {
 
 _PRIORITY_INTERVALS = {2: timedelta(days=1), 3: timedelta(days=7)}
 _BREAKER_HISTORY_DEPTH = 50
+# An aggregator posting not listed for this long is taken as closed. LinkedIn's queries look
+# at the past week only (configs/aggregators.yaml), so a still-open role drops out of them
+# after a week; three more cover the usual month a posting stays up.
+AGGREGATOR_POSTING_TTL = timedelta(days=21)
 # How many blocked boards (403/429) end a source's cycle. On a shared API the first one
 # means the whole source is refused. `custom` boards are each another company's site: a
 # wall there says nothing of the next board, so it never ends the cycle. Workday tenants
@@ -127,6 +131,13 @@ def _with_known_descriptions(
             known={
                 (slug, job_id): KnownCustomPosting(title, location, description)
                 for slug, job_id, title, location, description in known_descriptions(conn, source)
+            }
+        )
+    if isinstance(collector, ReusesDescriptions):
+        return collector.with_known_descriptions(
+            {
+                job_id: description
+                for _, job_id, _, _, description in known_descriptions(conn, source)
             }
         )
     return collector
@@ -197,6 +208,7 @@ def run_source_cycle(
     blocked_boards = 0
     blocks_to_stop = _BLOCKS_TO_STOP.get(source, _DEFAULT_BLOCKS_TO_STOP)
     any_attempt_succeeded = False
+    listed_any = False
 
     for board in due:
         try:
@@ -274,6 +286,7 @@ def run_source_cycle(
             if outcome.tier == Tier.REJECTED:
                 board_stats.rejected += 1
 
+        listed_any = listed_any or bool(result.postings)
         if result.postings and not result.truncated:
             # blueprint/05-SEQUENCES.md §4: only a *non-empty* result may
             # deactivate postings absent from it — a zero-offer response
@@ -298,6 +311,13 @@ def run_source_cycle(
                 error_kind=None,
             ),
         )
+        conn.commit()
+
+    if source in AGGREGATOR_SOURCES and listed_any:
+        # An aggregator's postings belong to its employers, not to the search that listed
+        # them, so `deactivate_missing` never reaches them: one not seen for a while has
+        # closed. Only after a cycle that listed something — a blocked one proves nothing.
+        deactivate_unseen(conn, source, before=now - AGGREGATOR_POSTING_TTL)
         conn.commit()
 
     # A rendering client holds a browser process; `httpx.Client` a connection pool.

@@ -9,7 +9,7 @@ import pytest
 
 from factories_store import make_board
 from jobtracker.collect.aggregators.impersonation import CurlCffiClient
-from jobtracker.collect.aggregators.setup import build
+from jobtracker.collect.aggregators.setup import _aliases, build
 from jobtracker.collect.base import AggregatorSetup
 from jobtracker.collect.http import PolicedHttpSession, SourceHttpConfig, load_sources_config
 from jobtracker.core.enums import Source
@@ -24,7 +24,6 @@ def _build(**creds: str | None) -> AggregatorSetup:
     kwargs: dict[str, str | None] = {
         "adzuna_app_id": None,
         "adzuna_app_key": None,
-        "linkedin_cookie": None,
     }
     kwargs.update(creds)
     return build(
@@ -60,20 +59,31 @@ def test_every_query_becomes_a_uniquely_slugged_pseudo_board() -> None:
     assert all(b.sector == "aggregator" and b.enabled for b in boards)
 
 
-def test_linkedin_and_wttj_are_not_collected() -> None:
-    setup = _build(linkedin_cookie="li_at=whatever")
-    assert Source.LINKEDIN not in setup.collectors
+def test_linkedin_is_collected_without_any_credential_and_wttj_is_not() -> None:
+    setup = _build()
+    assert Source.LINKEDIN in setup.collectors
+    boards = [b for b in setup.boards if b.source == Source.LINKEDIN]
+    assert boards and all(b.extra.get("location") for b in boards)
     assert Source.WTTJ not in setup.collectors
 
 
-def test_only_indeed_needs_tls_impersonation() -> None:
-    assert set(_build().client_factories) == {Source.INDEED}
+def test_indeed_and_linkedin_go_through_tls_impersonation() -> None:
+    assert set(_build().client_factories) == {Source.INDEED, Source.LINKEDIN}
 
 
-def test_every_aggregator_source_ships_disabled() -> None:
+def test_the_company_aliases_reach_the_employer_resolver() -> None:
+    aliases = _aliases(REPO_ROOT / "configs")
+    assert aliases["jpmorganchase"] == "jpmorgan"  # LinkedIn's spelling of J.P. Morgan
+    assert _aliases(REPO_ROOT / "no-such-dir") == {}
+
+
+def test_every_aggregator_source_but_linkedin_ships_disabled() -> None:
+    # LinkedIn was switched on by the maintainer on 2026-12-13 (WP13 §8); the first lock,
+    # JT_AGGREGATORS_ENABLED, still ships off.
     config = load_sources_config(REPO_ROOT / "configs" / "sources.yaml")
-    for source in (Source.ADZUNA, Source.EFC, Source.WTTJ, Source.LINKEDIN, Source.INDEED):
+    for source in (Source.ADZUNA, Source.EFC, Source.WTTJ, Source.INDEED):
         assert config.is_enabled(source) is False, source
+    assert config.is_enabled(Source.LINKEDIN) is True
 
 
 def test_fragile_sources_have_the_wide_jitter_and_the_long_interval() -> None:
