@@ -934,6 +934,16 @@
   priority: 2
   enabled: true
 
+- slug: julius_baer
+  name: Julius Baer
+  source: workday  # verified 2026-12-13 — 210 postings (Zurich, Geneva, Singapore, Hong Kong, Madrid…); found through an application the maintainer made
+  token: "juliusbaer"
+  extra: { wd: "3", site: External }
+  sector: bank
+  hq_country: CH
+  priority: 2
+  enabled: true
+
 - slug: ubs
   name: UBS
   source: custom  # verified 2026-10-13 — BrassRing search endpoint, site 5012 (experienced professionals): 529 postings, fifty per call
