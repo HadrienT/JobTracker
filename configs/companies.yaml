@@ -264,6 +264,18 @@
   priority: 1
   enabled: true
 
+- slug: pinely
+  name: Pinely
+  # verified 2026-12-14 — own careers site (its Workable board is empty); `?page=N`
+  # renders the first 8×N postings at once, so one page past the end lists them all
+  source: custom
+  token: "https://pinely.com/careers?page=10"
+  extra: { link: "pinely\\.com/careers/([a-z0-9-]+-[0-9a-f]{6})(?:[?#]|$)", title_line: "2" }
+  sector: prop_trading
+  hq_country: NL
+  priority: 1
+  enabled: true
+
 - slug: webb_traders
   name: Webb Traders
   source: smartrecruiters  # [À CONFIRMER] board vide au sondage du 2026-09-17
