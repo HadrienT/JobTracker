@@ -220,3 +220,71 @@ export function todayIso(now: Date = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${String(now.getFullYear())}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
+
+export interface ActivityDay {
+  /** `YYYY-MM-DD`. */
+  date: string
+  count: number
+  /** 0 = nothing that day, 4 = the busiest days of the range: the shade of the cell. */
+  level: 0 | 1 | 2 | 3 | 4
+}
+
+export interface ActivityCalendar {
+  /** Monday-first columns of seven; `null` pads the days outside the range. */
+  weeks: (ActivityDay | null)[][]
+  total: number
+  max: number
+  start: string
+  end: string
+}
+
+function isoOf(ms: number): string {
+  return new Date(ms).toISOString().slice(0, 10)
+}
+
+/**
+ * Applications per day, as GitHub draws commits: one column per week, one cell per day, the
+ * shade relative to the busiest day of the range. `year` shows that calendar year (up to today);
+ * without one, the 365 days that end today. An application with no date is left out; an estimated one
+ * counts on its estimated day.
+ */
+export function activityCalendar(
+  applications: ApplicationOut[],
+  today: string,
+  year: number | null = null,
+): ActivityCalendar {
+  // A year still under way stops today: the days to come are not empty, they are unknown.
+  const yearEnd = `${String(year)}-12-31`
+  const end = year === null || yearEnd > today ? today : yearEnd
+  const endMs = day(end)
+  const startMs = year === null ? endMs - 364 * DAY_MS : day(`${String(year)}-01-01`)
+  const start = isoOf(startMs)
+  const counts = new Map<string, number>()
+  for (const application of applications) {
+    const date = application.applied_on
+    if (date === null || date < start || date > end) continue
+    counts.set(date, (counts.get(date) ?? 0) + 1)
+  }
+  const max = Math.max(0, ...counts.values())
+  // getUTCDay: Sunday is 0; the grid starts its weeks on Monday.
+  const firstMonday = startMs - ((new Date(startMs).getUTCDay() + 6) % 7) * DAY_MS
+  const weeks: (ActivityDay | null)[][] = []
+  for (let weekMs = firstMonday; weekMs <= endMs; weekMs += 7 * DAY_MS) {
+    const week: (ActivityDay | null)[] = []
+    for (let offset = 0; offset < 7; offset++) {
+      const ms = weekMs + offset * DAY_MS
+      if (ms < startMs || ms > endMs) {
+        week.push(null)
+        continue
+      }
+      const date = isoOf(ms)
+      const count = counts.get(date) ?? 0
+      const level = count === 0 ? 0 : (Math.min(4, Math.ceil((count / max) * 4)) as 1 | 2 | 3 | 4)
+      week.push({ date, count, level })
+    }
+    weeks.push(week)
+  }
+  let total = 0
+  for (const count of counts.values()) total += count
+  return { weeks, total, max, start, end }
+}

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { type ApplicationOut, type CvOut, useApplications, useCvs } from '@/api/queries'
+import { ActivityHeatmap } from '@/features/applications/activity-heatmap'
 import { ApplicationDetailPanel } from '@/features/applications/application-detail-panel'
 import {
   type ApplicationFilter,
   type ApplicationView,
+  activityCalendar,
   answerDelay,
   applicationStats,
   countryCounts,
@@ -108,6 +110,12 @@ export function ApplicationsScreen() {
   const versions = useMemo(() => cvStats(allCvs, all), [allCvs, all])
   const withoutCv = useMemo(() => all.filter((application) => application.cv_id === null).length, [all])
   // The legend counts what the other filters leave, so a click never lands on an empty list.
+  // Every view at once — the default `open` would hide most of the past — but the search, the
+  // country and the CV filter apply; the year picks the range the grid covers.
+  const calendar = useMemo(
+    () => activityCalendar(filterApplications(all, { ...filter, view: 'all', year: null }), today, filter.year),
+    [all, filter, today],
+  )
   const countries = useMemo(() => countryCounts(filterApplications(all, { ...filter, country: null })), [all, filter])
 
   function sortBy(column: SortColumn) {
@@ -163,6 +171,11 @@ export function ApplicationsScreen() {
               value={stats.medianDaysToRejection === null ? '—' : `${String(Math.round(stats.medianDaysToRejection))}d`}
             />
           </section>
+
+          <ActivityHeatmap
+            calendar={calendar}
+            caption={filter.year === null ? 'in the last year' : `in ${String(filter.year)}`}
+          />
 
           {versions.length > 0 && <CvVersions versions={versions} />}
 

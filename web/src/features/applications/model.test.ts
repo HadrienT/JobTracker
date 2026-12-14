@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ApplicationOut, CvOut } from '@/api/queries'
 import {
+  activityCalendar,
   answerDelay,
   applicationStats,
   countryCounts,
@@ -153,4 +154,70 @@ describe('CVs', () => {
     expect(others).toEqual([])
     expect(v1).toMatchObject({ sent: 4, inferred: 2, interviews: 1, responseRate: 0.5 })
   })
+
+  describe('activityCalendar', () => {
+    const on = (id: string, date: string | null) => application({ application_id: id, applied_on: date })
+    const days = (calendar: ReturnType<typeof activityCalendar>) =>
+      calendar.weeks.flat().filter((cell) => cell !== null)
+
+    it('covers the 365 days that end today, in Monday-first weeks', () => {
+      const calendar = activityCalendar([], '2026-12-14')
+      expect(calendar.start).toBe('2025-12-15')
+      expect(days(calendar)).toHaveLength(365)
+      expect(calendar.weeks.every((week) => week.length === 7)).toBe(true)
+      // 2025-12-15 is a Monday, 2026-12-14 too: the last column holds only today
+      expect(calendar.weeks[0]?.[0]?.date).toBe('2025-12-15')
+      expect(calendar.weeks.at(-1)?.filter((cell) => cell !== null)).toHaveLength(1)
+      expect(calendar.total).toBe(0)
+      expect(days(calendar).every((cell) => cell.level === 0)).toBe(true)
+    })
+
+    it('counts per day, the shade relative to the busiest day, and leaves out what falls outside', () => {
+      const calendar = activityCalendar(
+        [
+          on('a', '2026-12-01'),
+          on('b', '2026-12-01'),
+          on('c', '2026-12-01'),
+          on('d', '2026-12-01'),
+          on('e', '2026-12-02'),
+          on('undated', null),
+          on('ancient', '2024-01-01'),
+        ],
+        '2026-12-14',
+      )
+      expect(calendar.total).toBe(5)
+      expect(calendar.max).toBe(4)
+      const byDate = new Map(days(calendar).map((cell) => [cell.date, cell]))
+      expect(byDate.get('2026-12-01')).toMatchObject({ count: 4, level: 4 })
+      expect(byDate.get('2026-12-02')).toMatchObject({ count: 1, level: 1 })
+      expect(byDate.get('2026-12-03')).toMatchObject({ count: 0, level: 0 })
+    })
+
+    it('every day of the range appears once, in order, whatever today is', () => {
+      for (const today of ['2026-01-01', '2026-03-29', '2028-02-29', '2026-10-25']) {
+        const dates = days(activityCalendar([], today)).map((cell) => cell.date)
+        expect(dates.at(-1)).toBe(today)
+        expect(new Set(dates).size).toBe(dates.length)
+        expect([...dates].sort()).toEqual(dates)
+        expectWeekdayRows(activityCalendar([], today))
+      }
+    })
+
+    it('a past year runs January to December; the current one stops today', () => {
+      const past = activityCalendar([on('a', '2025-06-01')], '2026-12-14', 2025)
+      expect([past.start, past.end, past.total]).toEqual(['2025-01-01', '2025-12-31', 1])
+      expect(days(past)).toHaveLength(365)
+      const current = activityCalendar([], '2026-03-01', 2026)
+      expect([current.start, current.end]).toEqual(['2026-01-01', '2026-03-01'])
+    })
+  })
 })
+
+/** Each cell sits on the row of its weekday, Monday first. */
+function expectWeekdayRows(calendar: ReturnType<typeof activityCalendar>) {
+  calendar.weeks.forEach((week) => {
+    week.forEach((cell, row) => {
+      if (cell !== null) expect((new Date(`${cell.date}T00:00:00Z`).getUTCDay() + 6) % 7).toBe(row)
+    })
+  })
+}
