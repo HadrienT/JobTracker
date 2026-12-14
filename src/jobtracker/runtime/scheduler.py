@@ -262,6 +262,19 @@ def run_source_cycle(
             conn.commit()
             continue
 
+        if result.truncated and not result.postings:
+            # The run's request budget ran out before this board listed a single posting: it
+            # was not asked, so it is no `empty` board, and a row for it would push its next
+            # turn a cadence away. The boards left in `due` would starve the same way, so the
+            # cycle ends here; they stay due for the next one.
+            _logger.warning(
+                "collect_board_starved",
+                source=source.value,
+                company_slug=board.company_slug,
+                boards_left=len(due) - due.index(board),
+            )
+            break
+
         any_attempt_succeeded = True
         requests_made += result.requests_made
         board_stats = _Stats()

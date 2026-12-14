@@ -360,6 +360,42 @@ def test_a_zero_posting_run_deactivates_nothing(
     assert row["is_active"] == 1  # still active — a zero-run never deactivates
 
 
+@dataclass
+class _BudgetCollector(_FakeCollector):
+    """The first board fetched spends the run's whole budget; every later one gets nothing."""
+
+    def fetch(self, board: Board, session: HttpSession) -> CollectResult:
+        self.calls.append(board.company_slug)
+        first = len(self.calls) == 1
+        return CollectResult(
+            board=board,
+            postings=(_raw(board.company_slug, "1"),) if first else (),
+            requests_made=1 if first else 0,
+            duration_ms=0,
+            truncated=not first,
+        )
+
+
+def test_a_board_the_budget_starved_is_not_recorded_and_stays_due(
+    store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
+) -> None:
+    boards = [make_board(company_slug=s, priority=3) for s in ("acme", "beta")]
+    collector = _BudgetCollector(source=Source.GREENHOUSE)
+    ctx = _ctx(collector, taxonomy=taxonomy, geo=geo_index, profile=profile)
+
+    run = run_source_cycle(store_conn, Source.GREENHOUSE, boards, ctx=ctx)
+
+    assert run.status == "ok"
+    served, starved = collector.calls
+    rows = store_conn.execute(
+        "SELECT company_slug FROM source_runs WHERE company_slug IS NOT NULL"
+    ).fetchall()
+    assert [r["company_slug"] for r in rows] == [served]  # no `empty` row for the starved one
+    by_slug = {b.company_slug: b for b in boards}
+    assert is_board_due(store_conn, by_slug[starved], now=utc_now()) is True
+    assert is_board_due(store_conn, by_slug[served], now=utc_now()) is False
+
+
 def test_boards_are_shuffled_across_cycles(
     store_conn: sqlite3.Connection, taxonomy: Taxonomy, geo_index: GeoIndex, profile: Profile
 ) -> None:
