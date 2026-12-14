@@ -34,6 +34,24 @@ describe('ApplicationsScreen', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 
+  it('draws applications per day, every view included, and follows the year', async () => {
+    const user = userEvent.setup()
+    renderScreen()
+    await screen.findByText('Northwind Capital')
+    const heatmap = screen.getByRole('region', { name: 'Applications per day' })
+    const busy = () =>
+      within(heatmap)
+        .getAllByTestId('activity-day')
+        .filter((cell) => cell.dataset.count !== '0')
+        .map((cell) => cell.getAttribute('title'))
+    // the `open` view hides the rejected one, the grid does not
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Year' }), '2026')
+    expect(busy()).toHaveLength(3)
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Year' }), '2024')
+    expect(within(heatmap).getByRole('heading')).toHaveTextContent('1 application in 2024')
+    expect(busy()).toEqual(['1 application on Fri, 15 Nov 2024'])
+  })
+
   it('flags the rows that carry a note, whose status may not tell everything', async () => {
     renderScreen()
     const flagged = (await screen.findByText('Tailspin Research')).closest('tr')
