@@ -5889,3 +5889,201 @@
   hq_country: US
   priority: 3
   enabled: true
+
+- slug: trexquant
+  name: Trexquant Investment
+  source: workable  # verified 2026-12-14 — 60 postings, found by the Common Crawl ATS census
+  token: "trexquant"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: fasanara
+  name: Fasanara Capital
+  source: workable  # verified 2026-12-14 — 11 postings, found by the Common Crawl ATS census
+  token: "fasanara"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: polymer_capital_japan
+  name: Polymer Capital Japan
+  source: workable  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "polymer-capital-japan"
+  sector: hedge_fund
+  hq_country: JP
+  priority: 1
+  enabled: true
+
+- slug: g20_group
+  name: G-20 Group
+  source: workable  # verified 2026-12-14 — 36 postings, found by the Common Crawl ATS census; equity options trading
+  token: "g-20-advisors-ag"
+  sector: prop_trading
+  hq_country: CH
+  priority: 1
+  enabled: true
+
+- slug: moreton_capital
+  name: Moreton Capital Partners
+  source: workable  # verified 2026-12-14 — 13 postings, found by the Common Crawl ATS census
+  token: "moreton-capital-partners"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: koton
+  name: Koton
+  source: workable  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "koton-trading"
+  sector: prop_trading
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: onyx_capital
+  name: Onyx Capital Group
+  source: workable  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census; energy derivatives trading
+  token: "onyx-capital-group"
+  sector: prop_trading
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: delta_exchange
+  name: Delta Exchange
+  source: workable  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "deltaexchange"
+  sector: crypto
+  hq_country: AE
+  priority: 2
+  enabled: true
+
+- slug: hayfin
+  name: Hayfin Capital Management
+  source: workable  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "hayfin-capital-management"
+  sector: asset_manager
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: insight_investment
+  name: Insight Investment
+  source: workable  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "insight-investment"
+  sector: asset_manager
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: pepperstone
+  name: Pepperstone
+  source: workable  # verified 2026-12-14 — 24 postings, found by the Common Crawl ATS census
+  token: "pepperstone"
+  sector: bank_other
+  hq_country: AU
+  priority: 2
+  enabled: true
+
+- slug: piraeus_bank
+  name: Piraeus Bank
+  source: workable  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "piraeus-bank"
+  sector: bank
+  hq_country: GR
+  priority: 3
+  enabled: true
+
+- slug: fe_fundinfo
+  name: FE fundinfo
+  source: workable  # verified 2026-12-14 — 21 postings, found by the Common Crawl ATS census
+  token: "fe-fundinfo"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: elevation_capital
+  name: Elevation Capital
+  source: workable  # verified 2026-12-14 — 21 postings, found by the Common Crawl ATS census
+  token: "elevation-capital-3"
+  sector: asset_manager
+  hq_country: IN
+  priority: 3
+  enabled: true
+
+- slug: facet
+  name: Facet
+  source: workable  # verified 2026-12-14 — 14 postings, found by the Common Crawl ATS census
+  token: "facetwealth"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: fairmoney
+  name: FairMoney
+  source: workable  # verified 2026-12-14 — 52 postings, found by the Common Crawl ATS census
+  token: "fairmoney"
+  sector: bank_other
+  hq_country: NG
+  priority: 3
+  enabled: true
+
+- slug: renmoney
+  name: Renmoney
+  source: workable  # verified 2026-12-14 — 108 postings, found by the Common Crawl ATS census
+  token: "renmoney"
+  sector: bank_other
+  hq_country: NG
+  priority: 3
+  enabled: true
+
+- slug: hugobank
+  name: HugoBank
+  source: workable  # verified 2026-12-14 — 17 postings, found by the Common Crawl ATS census
+  token: "hugobank"
+  sector: bank
+  hq_country: PK
+  priority: 3
+  enabled: true
+
+- slug: financeit
+  name: Financeit
+  source: workable  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "financeit"
+  sector: bank_other
+  hq_country: CA
+  priority: 3
+  enabled: true
+
+- slug: nitrogen
+  name: Nitrogen
+  source: workable  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "nitrogenwealth"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: nova_wealth
+  name: Nova Wealth
+  source: workable  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "nova-wealth"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: parcion
+  name: Parcion Private Wealth
+  source: workable  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "parcion-private-wealth"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
