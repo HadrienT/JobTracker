@@ -3718,3 +3718,16 @@
   hq_country: CH
   priority: 3
   enabled: true
+
+# --- Found behind an eFinancialCareers ad, 2026-12-14 ---------------------------
+
+- slug: citic_clsa
+  name: CITIC CLSA
+  # verified 2026-12-14 — 374 postings; also advertises as "CITIC Securities International"
+  source: workday
+  token: "citicclsa"
+  extra: { wd: "3", site: External }
+  sector: bank
+  hq_country: HK
+  priority: 2
+  enabled: true
