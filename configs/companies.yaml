@@ -1846,12 +1846,11 @@
 
 - slug: wintermute
   name: Wintermute
-  source: custom  # verified 2026-10-31 — its own site
-  token: "https://www.wintermute.com/company/opportunities"
-  extra: { link: "wintermute\\.com/company/opportunities/([^/?#]+)", title_line: "2" }
+  source: lever  # verified 2026-12-14 — 21 postings (algorithmic trader, C++ quant developer); the site's own listing is a front for this board
+  token: "wintermute-trading"
   sector: crypto
   hq_country: GB
-  priority: 3
+  priority: 1
   enabled: true
 
 - slug: b2c2
@@ -3716,5 +3715,2177 @@
   token: "pxl-vision"
   sector: tech
   hq_country: CH
+  priority: 3
+  enabled: true
+
+# --- Finance census, 2026-12-14 -------------------------------------------------
+#
+# Every board below was found without a company name to start from, then read
+# live on 2026-12-14 (postings > 0):
+#  - Common Crawl ATS census: every Greenhouse, Lever, Ashby, SmartRecruiters,
+#    Workable, Recruitee, Personio and Pinpoint board seen in six 2025-2026
+#    crawls (~30 000 boards), kept when its titles are quant / trading / markets
+#    or its company is on a regulator's register;
+#  - regulator-listed site: the career page of a firm on the SEC adviser register
+#    (IAPD), the ESMA MiFID/AIFMD/UCITS registers or FINMA's lists, read for an
+#    ATS fingerprint.
+# Priority 3 (weekly) holds finance with little quant hiring (wealth, private
+# equity, venture, lenders), so the census costs few requests a cycle.
+
+- slug: stevens_capital
+  name: Stevens Capital Management
+  source: greenhouse  # verified 2026-12-14 — 28 postings, found by the Common Crawl ATS census
+  token: "scm"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: axq_capital
+  name: AXQ Capital
+  source: greenhouse  # verified 2026-12-14 — 17 postings, found by the Common Crawl ATS census
+  token: "axq"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: graviton
+  name: Graviton Research Capital
+  source: greenhouse  # verified 2026-12-14 — 22 postings, found by the Common Crawl ATS census
+  token: "gravitonresearchcapital"
+  sector: prop_trading
+  hq_country: IN
+  priority: 1
+  enabled: true
+
+- slug: eclipse_trading
+  name: Eclipse Trading
+  source: greenhouse  # verified 2026-12-14 — 17 postings, found by the Common Crawl ATS census
+  token: "eclipsetrading"
+  sector: prop_trading
+  hq_country: HK
+  priority: 1
+  enabled: true
+
+- slug: nk_securities
+  name: NK Securities Research
+  source: greenhouse  # verified 2026-12-14 — 16 postings, found by the Common Crawl ATS census
+  token: "nksecuritiesresearch"
+  sector: prop_trading
+  hq_country: IN
+  priority: 1
+  enabled: true
+
+- slug: blocktech
+  name: BlockTech
+  source: ashby  # verified 2026-12-14 — 15 postings, found by the Common Crawl ATS census
+  token: "blocktech"
+  sector: prop_trading
+  hq_country: NL
+  priority: 1
+  enabled: true
+
+- slug: caxton
+  name: Caxton Associates
+  source: workable  # verified 2026-12-14 — 27 postings, found by the Common Crawl ATS census
+  token: "caxton"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: soros
+  name: Soros Fund Management
+  source: greenhouse  # verified 2026-12-14 — 9 postings, found by the Common Crawl ATS census
+  token: "familyoffice"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: quantbox
+  name: Quantbox Research
+  source: greenhouse  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "quantboxresearchpte"
+  sector: prop_trading
+  hq_country: SG
+  priority: 1
+  enabled: true
+
+- slug: xantium
+  name: Xantium
+  source: greenhouse  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "xantium"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: valkyrie_trading
+  name: Valkyrie Trading
+  source: lever  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "valkyrietrading"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: alphagrep
+  name: AlphaGrep Securities
+  source: greenhouse  # verified 2026-12-14 — 14 postings, found by the Common Crawl ATS census
+  token: "alphagrepsecurities"
+  sector: prop_trading
+  hq_country: IN
+  priority: 1
+  enabled: true
+
+- slug: weiss_am
+  name: Weiss Asset Management
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "weissassetmanagement"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: atto_trading
+  name: Atto Trading
+  source: greenhouse  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "attotrading"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: paloma
+  name: Paloma Partners
+  source: greenhouse  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "palomapartners"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: walleye_fulltime
+  name: Walleye Capital (full time)
+  source: greenhouse  # verified 2026-12-14 — 13 postings, found by the Common Crawl ATS census; the registry read only the students board
+  token: "walleyecapital-external-fulltime"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: infinitequant
+  name: InfiniteQuant
+  source: smartrecruiters  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "infinitequant"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: eqvilent
+  name: Eqvilent
+  source: greenhouse  # verified 2026-12-14 — 24 postings, found by the Common Crawl ATS census
+  token: "eqvilentjobs"
+  sector: prop_trading
+  hq_country: MT
+  priority: 1
+  enabled: true
+
+- slug: isam
+  name: iSAM
+  source: greenhouse  # verified 2026-12-14 — 16 postings, found by the Common Crawl ATS census
+  token: "isam"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: tanius
+  name: Tanius Technology
+  source: greenhouse  # verified 2026-12-14 — 8 postings, found by the Common Crawl ATS census
+  token: "tanius"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: metabit
+  name: Metabit Technology
+  source: greenhouse  # verified 2026-12-14 — 18 postings, found by the Common Crawl ATS census
+  token: "metabittechnologyllc"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: selini_capital
+  name: Selini Capital
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "selinicapital"
+  sector: prop_trading
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: teza
+  name: Teza Technologies
+  source: ashby  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "teza-technologies"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: mathrix
+  name: Mathrix
+  source: recruitee  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "mathrix"
+  sector: prop_trading
+  hq_country: NL
+  priority: 1
+  enabled: true
+
+- slug: adia
+  name: Abu Dhabi Investment Authority
+  source: workable  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "adia"
+  sector: asset_manager
+  hq_country: AE
+  priority: 1
+  enabled: true
+
+- slug: caladan
+  name: Caladan
+  source: greenhouse  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "caladan"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: deepfin
+  name: DeepFin Research
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "deepfinresearch"
+  sector: prop_trading
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: sesco
+  name: SESCO
+  source: greenhouse  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census; power trading, quant research
+  token: "sesco"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: massar_capital
+  name: Massar Capital
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "massarcapital"
+  sector: hedge_fund
+  hq_country: AT
+  priority: 1
+  enabled: true
+
+- slug: marshall_wace_internships
+  name: Marshall Wace (internships)
+  source: greenhouse  # verified 2026-12-14 — 8 postings, found by the Common Crawl ATS census; the main board is empty
+  token: "mwinternshipprogram"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: marshall_wace_graduates
+  name: Marshall Wace (graduate and associate programmes)
+  source: greenhouse  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "mw-tech-grad"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 1
+  enabled: true
+
+- slug: seven_research
+  name: Seven Research
+  source: greenhouse  # verified 2026-12-14 — 16 postings, found by the Common Crawl ATS census
+  token: "sevenresearch"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: ctc_campus
+  name: CTC (campus board)
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census; CTC keeps campus roles on a second board
+  token: "chicagotradingcampus"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: life_trading
+  name: Life Trading
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "lifetrading"
+  sector: prop_trading
+  hq_country: AU
+  priority: 1
+  enabled: true
+
+- slug: bhft
+  name: BHFT
+  source: smartrecruiters  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "bhft"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: blackedge_capital
+  name: BlackEdge Capital
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "blackedgecapital"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: sparkland
+  name: Sparkland
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "sparkland"
+  sector: prop_trading
+  hq_country: HU
+  priority: 1
+  enabled: true
+
+- slug: davidson_kempner
+  name: Davidson Kempner
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census; board named "Davidson Kempner for LinkedIn"
+  token: "5364856uhdfnvbkldfnbhrpkdfgbdvtyhro"
+  sector: hedge_fund
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: blockhouse
+  name: Blockhouse
+  source: ashby  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "blockhouse"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: infinite_field
+  name: Infinite Field
+  source: ashby  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "infinitefield"
+  sector: prop_trading
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: vola_dynamics
+  name: Vola Dynamics
+  source: ashby  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census; options analytics
+  token: "voladynamics"
+  sector: vendor
+  hq_country: US
+  priority: 1
+  enabled: true
+
+- slug: ccl_investment_management
+  name: Connor, Clark & Lunn Investment Management
+  source: greenhouse  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census; systematic equity
+  token: "cclim"
+  sector: asset_manager
+  hq_country: CA
+  priority: 1
+  enabled: true
+
+- slug: ccl_financial_group
+  name: Connor, Clark & Lunn Financial Group
+  source: greenhouse  # verified 2026-12-14 — 64 postings, found by the Common Crawl ATS census
+  token: "cclfg"
+  sector: asset_manager
+  hq_country: CA
+  priority: 2
+  enabled: true
+
+- slug: deeter_analytics
+  name: Deeter Analytics
+  source: ashby  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "deeter-analytics"
+  sector: hedge_fund
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: anthelion_capital
+  name: Anthelion Capital
+  source: ashby  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "anthelioncap"
+  sector: hedge_fund
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: dalio_family_office
+  name: Dalio Family Office
+  source: greenhouse  # verified 2026-12-14 — 13 postings, found by the Common Crawl ATS census
+  token: "marinomanagementllc"
+  sector: hedge_fund
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: arena_investors
+  name: Arena Investors
+  source: workable  # verified 2026-12-14 — 26 postings, found by the Common Crawl ATS census
+  token: "arena-investors-lp"
+  sector: hedge_fund
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: pharo
+  name: Pharo Management
+  source: greenhouse  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "pharomanagement"
+  sector: hedge_fund
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: atomic_invest
+  name: Atomic Invest
+  source: ashby  # verified 2026-12-14 — 12 postings, found by the Common Crawl ATS census
+  token: "atomic-invest"
+  sector: prop_trading
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: mio_partners
+  name: MIO Partners
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "miopartners"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: bit_capital
+  name: BIT Capital
+  source: personio  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "bitcap"
+  sector: hedge_fund
+  hq_country: DE
+  priority: 2
+  enabled: true
+
+- slug: ra_capital
+  name: RA Capital Management
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "racapitalmanagementllc"
+  sector: hedge_fund
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: rtw_investments
+  name: RTW Investments
+  source: greenhouse  # verified 2026-12-14 — 8 postings, found by the Common Crawl ATS census
+  token: "rtwinvestments"
+  sector: hedge_fund
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: geode_capital
+  name: Geode Capital Management
+  source: ashby  # verified 2026-12-14 — 9 postings, found by the regulator-listed site; index and systematic equity
+  token: "geode-capital"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: gwk
+  name: GW&K Investment Management
+  source: greenhouse  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "gwkinvestmentmanagementllc"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: wilshire
+  name: Wilshire Advisors
+  source: smartrecruiters  # verified 2026-12-14 — 13 postings, found by the Common Crawl ATS census
+  token: "wilshireadvisorsllc"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: gcm_grosvenor
+  name: GCM Grosvenor
+  source: greenhouse  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "gcmgrosvenor"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: flossbach_von_storch
+  name: Flossbach von Storch
+  source: personio  # verified 2026-12-14 — 13 postings, found by the Common Crawl ATS census
+  token: "flossbach-von-storch-ag"
+  sector: asset_manager
+  hq_country: DE
+  priority: 2
+  enabled: true
+
+- slug: sycomore_am
+  name: Sycomore Asset Management
+  source: smartrecruiters  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "sycomoreassetmanagement"
+  sector: asset_manager
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: william_blair
+  name: William Blair
+  source: greenhouse  # verified 2026-12-14 — 56 postings, found by the regulator-listed site
+  token: "williamblair"
+  sector: bank_other
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: pretium
+  name: Pretium
+  source: greenhouse  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "pretiumpartnersllc"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: obra_capital
+  name: Obra Capital
+  source: greenhouse  # verified 2026-12-14 — 15 postings, found by the regulator-listed site
+  token: "obracapitalinc"
+  sector: asset_manager
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: legal_general_sr
+  name: Legal & General (SmartRecruiters board)
+  source: smartrecruiters  # verified 2026-12-14 — 31 postings, found by the Common Crawl ATS census; the rendered careers.legalandgeneral.com listing shows its first screen only
+  token: "legalandgeneral"
+  sector: asset_manager
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: rothesay_graduates
+  name: Rothesay (graduates)
+  source: greenhouse  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "rothesaygraduates"
+  sector: asset_manager
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: btg_pactual
+  name: BTG Pactual
+  source: greenhouse  # verified 2026-12-14 — 216 postings, found by the Common Crawl ATS census
+  token: "btgpactual"
+  sector: bank
+  hq_country: BR
+  priority: 2
+  enabled: true
+
+- slug: standard_bank
+  name: Standard Bank Group
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census
+  token: "standardbankgroup"
+  sector: bank
+  hq_country: ZA
+  priority: 2
+  enabled: true
+
+- slug: natixis_portugal
+  name: Natixis in Portugal
+  source: smartrecruiters  # verified 2026-12-14 — 50 postings, found by the Common Crawl ATS census
+  token: "natixisinportugal"
+  sector: bank
+  hq_country: PT
+  priority: 2
+  enabled: true
+
+- slug: seb
+  name: SEB
+  source: custom  # verified 2026-12-14 — 136 postings, found by the Common Crawl ATS census (Lever EU host)
+  token: "https://jobs.eu.lever.co/seb"
+  extra: { api: "https://api.eu.lever.co/v0/postings/seb?mode=json", items: ., id: id, title: text, location: categories.location, url: "{hostedUrl}", description: descriptionPlain }
+  sector: bank
+  hq_country: SE
+  priority: 2
+  enabled: true
+
+- slug: xp_inc
+  name: XP Inc.
+  source: greenhouse  # verified 2026-12-14 — 109 postings, found by the Common Crawl ATS census
+  token: "xpinc"
+  sector: bank_other
+  hq_country: BR
+  priority: 2
+  enabled: true
+
+- slug: da_davidson
+  name: D.A. Davidson
+  source: lever  # verified 2026-12-14 — 41 postings, found by the Common Crawl ATS census
+  token: "dadavidson"
+  sector: bank_other
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: b_riley_securities
+  name: B. Riley Securities
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "brileysecurities"
+  sector: bank_other
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: rqd_clearing
+  name: RQD Clearing
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "rqdclearingllc"
+  sector: bank_other
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: afs_group
+  name: AFS Group
+  source: recruitee  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "afsgroup"
+  sector: bank_other
+  hq_country: NL
+  priority: 2
+  enabled: true
+
+- slug: exante
+  name: EXANTE
+  source: greenhouse  # verified 2026-12-14 — 16 postings, found by the Common Crawl ATS census
+  token: "xntltd"
+  sector: bank_other
+  hq_country: CY
+  priority: 2
+  enabled: true
+
+- slug: quadcode
+  name: Quadcode
+  source: custom  # verified 2026-12-14 — 26 postings, found by the Common Crawl ATS census (Lever EU host)
+  token: "https://jobs.eu.lever.co/quadcode"
+  extra: { api: "https://api.eu.lever.co/v0/postings/quadcode?mode=json", items: ., id: id, title: text, location: categories.location, url: "{hostedUrl}", description: descriptionPlain }
+  sector: vendor
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: bestex_research
+  name: BestEx Research
+  source: workable  # verified 2026-12-14 — 11 postings, found by the Common Crawl ATS census
+  token: "bestex-research"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: nodal_exchange
+  name: Nodal Exchange
+  source: custom  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census (Pinpoint)
+  token: "https://nodalexchange.pinpointhq.com/"
+  extra: { api: "https://nodalexchange.pinpointhq.com/postings.json", items: data, id: id, title: title, location: location.name, url: "{url}" }
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: talos
+  name: Talos
+  source: ashby  # verified 2026-12-14 — 20 postings, found by the Common Crawl ATS census
+  token: "talos-trading"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: alpaca
+  name: Alpaca
+  source: greenhouse  # verified 2026-12-14 — 68 postings, found by the Common Crawl ATS census
+  token: "alpaca"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: capitex
+  name: Capitex
+  source: workable  # verified 2026-12-14 — 131 postings, found by the Common Crawl ATS census; quant model validation consulting
+  token: "capitex"
+  sector: vendor
+  hq_country: AE
+  priority: 2
+  enabled: true
+
+- slug: delta_capita
+  name: Delta Capita
+  source: recruitee  # verified 2026-12-14 — 49 postings, found by the Common Crawl ATS census
+  token: "careersdeltacapita"
+  sector: vendor
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: margo
+  name: Margo
+  source: lever  # verified 2026-12-14 — 53 postings, found by the Common Crawl ATS census; front-office IT consulting
+  token: "margo-group"
+  sector: vendor
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: meritis
+  name: Meritis
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census; IT quant consulting, Paris
+  token: "meritis"
+  sector: vendor
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: talan
+  name: Talan
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census; IT quant consulting, Paris
+  token: "talan"
+  sector: vendor
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: act_digital
+  name: act digital (Alter Solutions)
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census; IT quant consulting, Paris
+  token: "altersolutions"
+  sector: vendor
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: capfi
+  name: CAPFI
+  source: greenhouse  # verified 2026-12-14 — 31 postings, found by the Common Crawl ATS census; IT quant consulting, Paris
+  token: "capfigroupe"
+  sector: vendor
+  hq_country: FR
+  priority: 2
+  enabled: true
+
+- slug: avaloq
+  name: Avaloq
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census
+  token: "avaloq1"
+  sector: vendor
+  hq_country: CH
+  priority: 2
+  enabled: true
+
+- slug: iquant_solutions
+  name: iQuant Solutions
+  source: personio  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "iquant-solutions"
+  sector: vendor
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: poesis
+  name: Poesis
+  source: ashby  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census; quantitative finance research, Zurich
+  token: "poesis"
+  sector: vendor
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: deloitte_austria
+  name: Deloitte Austria
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census; quantitative finance advisory
+  token: "deloitteat"
+  sector: vendor
+  hq_country: AT
+  priority: 3
+  enabled: true
+
+- slug: met_group
+  name: MET Group
+  source: smartrecruiters  # verified 2026-12-14 — 63 postings, found by the Common Crawl ATS census; energy trading
+  token: "metgroup"
+  sector: prop_trading
+  hq_country: CH
+  priority: 2
+  enabled: true
+
+- slug: base_power
+  name: Base Power
+  source: ashby  # verified 2026-12-14 — 210 postings, found by the Common Crawl ATS census; power trading, quant developer
+  token: "base-power"
+  sector: prop_trading
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: binance
+  name: Binance
+  source: greenhouse  # verified 2026-12-14 — 237 postings, found by the Common Crawl ATS census
+  token: "binance"
+  sector: crypto
+  hq_country: AE
+  priority: 2
+  enabled: true
+
+- slug: okx
+  name: OKX
+  source: greenhouse  # verified 2026-12-14 — 408 postings, found by the Common Crawl ATS census
+  token: "okx"
+  sector: crypto
+  hq_country: SC
+  priority: 2
+  enabled: true
+
+- slug: falconx
+  name: FalconX
+  source: greenhouse  # verified 2026-12-14 — 17 postings, found by the Common Crawl ATS census
+  token: "falconx"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: blockchain_com
+  name: Blockchain.com
+  source: greenhouse  # verified 2026-12-14 — 45 postings, found by the Common Crawl ATS census
+  token: "blockchain"
+  sector: crypto
+  hq_country: GB
+  priority: 2
+  enabled: true
+
+- slug: crypto_com
+  name: Crypto.com
+  source: lever  # verified 2026-12-14 — 100 postings, found by the Common Crawl ATS census
+  token: "crypto"
+  sector: crypto
+  hq_country: SG
+  priority: 2
+  enabled: true
+
+- slug: anchorage_digital
+  name: Anchorage Digital
+  source: lever  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "anchorage"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: kalshi
+  name: Kalshi
+  source: ashby  # verified 2026-12-14 — 44 postings, found by the Common Crawl ATS census; prediction market
+  token: "kalshi"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: kalshi_trading
+  name: Kalshi (Kalshi Trading board)
+  source: greenhouse  # verified 2026-12-14 — 28 postings, found by the Common Crawl ATS census
+  token: "kalshi"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: polymarket
+  name: Polymarket
+  source: ashby  # verified 2026-12-14 — 28 postings, found by the Common Crawl ATS census
+  token: "polymarket"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: gauntlet
+  name: Gauntlet
+  source: lever  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "gauntlet"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: ellipsis_labs
+  name: Ellipsis Labs
+  source: ashby  # verified 2026-12-14 — 12 postings, found by the Common Crawl ATS census
+  token: "ellipsislabs"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: openfx
+  name: OpenFX
+  source: greenhouse  # verified 2026-12-14 — 32 postings, found by the Common Crawl ATS census
+  token: "openfx"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: blox
+  name: BLOX (Coinmerce)
+  source: personio  # verified 2026-12-14 — 8 postings, found by the Common Crawl ATS census
+  token: "coinmerce"
+  sector: crypto
+  hq_country: NL
+  priority: 2
+  enabled: true
+
+- slug: digital_asset
+  name: Digital Asset
+  source: greenhouse  # verified 2026-12-14 — 23 postings, found by the Common Crawl ATS census
+  token: "digitalassetcorp"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: grayscale
+  name: Grayscale Investments
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "grayscaleinvestments"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: tether
+  name: Tether
+  source: recruitee  # verified 2026-12-14 — 178 postings, found by the Common Crawl ATS census
+  token: "tether"
+  sector: crypto
+  hq_country: SV
+  priority: 2
+  enabled: true
+
+- slug: ondo_finance
+  name: Ondo Finance
+  source: greenhouse  # verified 2026-12-14 — 20 postings, found by the Common Crawl ATS census
+  token: "ondofinance"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: ripple
+  name: Ripple
+  source: greenhouse  # verified 2026-12-14 — 98 postings, found by the Common Crawl ATS census
+  token: "ripple"
+  sector: crypto
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: swissblock
+  name: Swissblock
+  source: lever  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "swissblock"
+  sector: crypto
+  hq_country: CH
+  priority: 2
+  enabled: true
+
+- slug: pagaya
+  name: Pagaya
+  source: greenhouse  # verified 2026-12-14 — 8 postings, found by the regulator-listed site; AI credit underwriting
+  token: "pagaya"
+  sector: bank_other
+  hq_country: US
+  priority: 2
+  enabled: true
+
+- slug: pagaya_israel
+  name: Pagaya Israel
+  source: greenhouse  # verified 2026-12-14 — 8 postings, found by the regulator-listed site
+  token: "pagayais"
+  sector: bank_other
+  hq_country: IL
+  priority: 2
+  enabled: true
+
+- slug: farther
+  name: Farther
+  source: greenhouse  # verified 2026-12-14 — 37 postings, found by the Common Crawl ATS census
+  token: "fartherfinance"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: bartlett_wealth
+  name: Bartlett Wealth Management
+  source: workable  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "bartlett-and-co-dot-llc"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: waverly_advisors
+  name: Waverly Advisors
+  source: greenhouse  # verified 2026-12-14 — 20 postings, found by the Common Crawl ATS census
+  token: "waverlyadvisorsllc"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: justmarkets
+  name: JustMarkets
+  source: greenhouse  # verified 2026-12-14 — 132 postings, found by the Common Crawl ATS census
+  token: "justmarkets"
+  sector: bank_other
+  hq_country: CY
+  priority: 3
+  enabled: true
+
+- slug: arta_finance
+  name: Arta Finance
+  source: ashby  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "artafinance"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: archimed
+  name: ARCHIMED
+  source: workable  # verified 2026-12-14 — 34 postings, found by the Common Crawl ATS census
+  token: "archimed"
+  sector: asset_manager
+  hq_country: FR
+  priority: 3
+  enabled: true
+
+- slug: blue_earth_capital
+  name: Blue Earth Capital
+  source: recruitee  # verified 2026-12-14 — 2 postings, found by the regulator-listed site
+  token: "blueearthcapitalag"
+  sector: asset_manager
+  hq_country: CH
+  priority: 3
+  enabled: true
+
+- slug: armira
+  name: Armira
+  source: personio  # verified 2026-12-14 — 6 postings, found by the regulator-listed site
+  token: "armira-beteiligungen-gmbh-co-kg"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: caely
+  name: Caely Renewables
+  source: personio  # verified 2026-12-14 — 15 postings, found by the Common Crawl ATS census; carbon and power trading
+  token: "caely"
+  sector: prop_trading
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: bertram_capital
+  name: Bertram Capital
+  source: greenhouse  # verified 2026-12-14 — 9 postings, found by the Common Crawl ATS census
+  token: "bertramcapitalmanagement"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: aviso_wealth
+  name: Aviso Wealth
+  source: workable  # verified 2026-12-14 — 55 postings, found by the Common Crawl ATS census
+  token: "aviso"
+  sector: asset_manager
+  hq_country: CA
+  priority: 3
+  enabled: true
+
+- slug: ebury
+  name: Ebury
+  source: greenhouse  # verified 2026-12-14 — 175 postings, found by the Common Crawl ATS census
+  token: "ebury"
+  sector: bank_other
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: edelman_financial_engines
+  name: Edelman Financial Engines
+  source: greenhouse  # verified 2026-12-14 — 49 postings, found by the Common Crawl ATS census
+  token: "edelmanfinancialenginesllc"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: eqt_group
+  name: EQT Group
+  source: greenhouse  # verified 2026-12-14 — 19 postings, found by the Common Crawl ATS census
+  token: "eqtpartners"
+  sector: asset_manager
+  hq_country: SE
+  priority: 3
+  enabled: true
+
+- slug: frankfurter_bankgesellschaft
+  name: Frankfurter Bankgesellschaft
+  source: personio  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "frankfurter-bankgesellschaft"
+  sector: bank
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: credit_linked_beheer
+  name: Credit Linked Beheer
+  source: recruitee  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "vacaturesclbeheer"
+  sector: asset_manager
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: lea_partners
+  name: LEA Partners
+  source: personio  # verified 2026-12-14 — 2 postings, found by the regulator-listed site
+  token: "leapartners"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: icapital
+  name: iCapital
+  source: greenhouse  # verified 2026-12-14 — 226 postings, found by the regulator-listed site
+  token: "icapitalnetwork"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: munich_private_equity
+  name: Munich Private Equity
+  source: personio  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "munich-private-equity-ag"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: modera_wealth
+  name: Modera Wealth Management
+  source: greenhouse  # verified 2026-12-14 — 9 postings, found by the Common Crawl ATS census
+  token: "moderawealthmanagement"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: redding_ridge
+  name: Redding Ridge Asset Management
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "reddingridge"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: summit_partners
+  name: Summit Partners
+  source: greenhouse  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "summitpartnerslp"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: ufenau_capital
+  name: Ufenau Capital Partners
+  source: personio  # verified 2026-12-14 — 7 postings, found by the regulator-listed site
+  token: "ufenau-capital-partners"
+  sector: asset_manager
+  hq_country: CH
+  priority: 3
+  enabled: true
+
+- slug: yielco
+  name: YIELCO Investments
+  source: personio  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "yielco-investments-ag"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: bessemer
+  name: Bessemer Venture Partners
+  source: greenhouse  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "bessemerventurepartners"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: curi_capital
+  name: Curi Capital
+  source: greenhouse  # verified 2026-12-14 — 6 postings, found by the regulator-listed site
+  token: "curicapital"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: ieq_capital
+  name: IEQ Capital
+  source: greenhouse  # verified 2026-12-14 — 35 postings, found by the Common Crawl ATS census
+  token: "ieqcapital"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: netwealth
+  name: Netwealth
+  source: ashby  # verified 2026-12-14 — 19 postings, found by the Common Crawl ATS census
+  token: "netwealth"
+  sector: asset_manager
+  hq_country: AU
+  priority: 3
+  enabled: true
+
+- slug: moneco_advisors
+  name: Moneco Advisors
+  source: greenhouse  # verified 2026-12-14 — 11 postings, found by the Common Crawl ATS census
+  token: "monecoadvisors"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: cycap
+  name: CYCAP Capital Management
+  source: personio  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "cycap"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: plata_card
+  name: Plata Card
+  source: greenhouse  # verified 2026-12-14 — 143 postings, found by the Common Crawl ATS census
+  token: "platacard"
+  sector: bank_other
+  hq_country: MX
+  priority: 3
+  enabled: true
+
+- slug: stash
+  name: Stash
+  source: greenhouse  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census
+  token: "stashinvest"
+  sector: bank_other
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: volition_capital
+  name: Volition Capital
+  source: ashby  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "volition-capital"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: flex_capital
+  name: FLEX Capital
+  source: personio  # verified 2026-12-14 — 15 postings, found by the Common Crawl ATS census
+  token: "flex-capital-management-gmbh"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: pai_partners
+  name: PAI Partners
+  source: recruitee  # verified 2026-12-14 — 4 postings, found by the regulator-listed site
+  token: "paipartners"
+  sector: asset_manager
+  hq_country: FR
+  priority: 3
+  enabled: true
+
+- slug: tbi_bank
+  name: tbi bank
+  source: recruitee  # verified 2026-12-14 — 43 postings, found by the Common Crawl ATS census
+  token: "tbibank"
+  sector: bank
+  hq_country: BG
+  priority: 3
+  enabled: true
+
+- slug: hq_capital
+  name: HQ Capital
+  source: personio  # verified 2026-12-14 — 2 postings, found by the regulator-listed site
+  token: "hq-capital-deutschland-gmbh"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: aksia
+  name: Aksia
+  source: greenhouse  # verified 2026-12-14 — 18 postings, found by the Common Crawl ATS census
+  token: "aksia"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: galvanize
+  name: Galvanize Climate Solutions
+  source: greenhouse  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "galvanizeclimatesolutions"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: true_north_partners
+  name: True North Partners
+  source: recruitee  # verified 2026-12-14 — 15 postings, found by the Common Crawl ATS census; risk management consulting
+  token: "tnp"
+  sector: vendor
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: heritage_holdings
+  name: Heritage Holdings
+  source: greenhouse  # verified 2026-12-14 — 14 postings, found by the Common Crawl ATS census
+  token: "heritageholdings"
+  sector: asset_manager
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: momentum_financial
+  name: Momentum Financial Services Group
+  source: greenhouse  # verified 2026-12-14 — 17 postings, found by the Common Crawl ATS census
+  token: "momentumfinancialservicesgroup"
+  sector: bank_other
+  hq_country: CA
+  priority: 3
+  enabled: true
+
+- slug: verdane
+  name: Verdane
+  source: personio  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "verdane"
+  sector: asset_manager
+  hq_country: "NO"
+  priority: 3
+  enabled: true
+
+- slug: equityzen
+  name: EquityZen
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "equityzen"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: heritage_holding
+  name: Heritage Holding
+  source: ashby  # verified 2026-12-14 — 9 postings, found by the Common Crawl ATS census
+  token: "heritage-holding"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: primary_vc
+  name: Primary Venture Partners
+  source: ashby  # verified 2026-12-14 — 5 postings, found by the regulator-listed site
+  token: "primary"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: savvy_wealth
+  name: Savvy Wealth
+  source: ashby  # verified 2026-12-14 — 38 postings, found by the Common Crawl ATS census
+  token: "savvy"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: stepstone_group
+  name: StepStone Group
+  source: greenhouse  # verified 2026-12-14 — 66 postings, found by the Common Crawl ATS census
+  token: "stepstone"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: tyree_dangelo
+  name: Tyree & D'Angelo Partners
+  source: greenhouse  # verified 2026-12-14 — 14 postings, found by the Common Crawl ATS census
+  token: "tyreeanddangelo"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: hartz_regehr
+  name: Hartz Regehr
+  source: personio  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "hartz-regehr"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: bridge33
+  name: Bridge33 Capital
+  source: workable  # verified 2026-12-14 — 19 postings, found by the regulator-listed site
+  token: "bridge33capital"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: bridgefund
+  name: BridgeFund
+  source: recruitee  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "bridgefund"
+  sector: bank_other
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: alphasense
+  name: AlphaSense
+  source: greenhouse  # verified 2026-12-14 — 166 postings, found by the Common Crawl ATS census
+  token: "alphasense"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: cain_watters
+  name: Cain Watters & Associates
+  source: recruitee  # verified 2026-12-14 — 9 postings, found by the regulator-listed site
+  token: "cainwattersassociates"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: altruist
+  name: Altruist
+  source: greenhouse  # verified 2026-12-14 — 51 postings, found by the Common Crawl ATS census
+  token: "altruist"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: aqmetrics
+  name: AQMetrics
+  source: workable  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "aqmetrics"
+  sector: vendor
+  hq_country: IE
+  priority: 3
+  enabled: true
+
+- slug: as_equity_partners
+  name: AS Equity Partners
+  source: workable  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "as-equity-partners"
+  sector: asset_manager
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: betterment
+  name: Betterment
+  source: greenhouse  # verified 2026-12-14 — 19 postings, found by the Common Crawl ATS census
+  token: "betterment"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: tbc_bank
+  name: TBC Bank
+  source: smartrecruiters  # verified 2026-12-14 — 101 postings, found by the Common Crawl ATS census
+  token: "tbcbank"
+  sector: bank
+  hq_country: GE
+  priority: 3
+  enabled: true
+
+- slug: te_capital
+  name: TE Capital Partners
+  source: smartrecruiters  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census
+  token: "tecapitalpartners"
+  sector: asset_manager
+  hq_country: SG
+  priority: 3
+  enabled: true
+
+- slug: range
+  name: Range
+  source: ashby  # verified 2026-12-14 — 51 postings, found by the regulator-listed site
+  token: "range"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: relay_financial
+  name: Relay Financial
+  source: ashby  # verified 2026-12-14 — 36 postings, found by the regulator-listed site
+  token: "relayfi"
+  sector: bank_other
+  hq_country: CA
+  priority: 3
+  enabled: true
+
+- slug: thndr
+  name: Thndr
+  source: ashby  # verified 2026-12-14 — 20 postings, found by the regulator-listed site
+  token: "thndr"
+  sector: bank_other
+  hq_country: EG
+  priority: 3
+  enabled: true
+
+- slug: carey_co
+  name: Carey & Co.
+  source: workable  # verified 2026-12-14 — 12 postings, found by the Common Crawl ATS census
+  token: "careyand-co-dot-llc"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: wealthsimple
+  name: Wealthsimple
+  source: ashby  # verified 2026-12-14 — 22 postings, found by the Common Crawl ATS census
+  token: "wealthsimple"
+  sector: bank_other
+  hq_country: CA
+  priority: 3
+  enabled: true
+
+- slug: eqt_corporation
+  name: EQT Corporation (gas trading)
+  source: greenhouse  # verified 2026-12-14 — 33 postings, found by the Common Crawl ATS census
+  token: "eqtcorporation"
+  sector: prop_trading
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: synergy_financial
+  name: Synergy Financial Partners
+  source: recruitee  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "synergy"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: jordan_park
+  name: Jordan Park Group
+  source: greenhouse  # verified 2026-12-14 — 9 postings, found by the Common Crawl ATS census
+  token: "jordanparkgroup"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: legalist
+  name: Legalist
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the regulator-listed site
+  token: "legalist"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: liberis
+  name: Liberis
+  source: greenhouse  # verified 2026-12-14 — 21 postings, found by the Common Crawl ATS census
+  token: "liberis"
+  sector: bank_other
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: mercer_advisors
+  name: Mercer Advisors
+  source: greenhouse  # verified 2026-12-14 — 99 postings, found by the regulator-listed site
+  token: "merceradvisors"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: national_life
+  name: National Life Group
+  source: greenhouse  # verified 2026-12-14 — 83 postings, found by the Common Crawl ATS census
+  token: "nationallifeinsurancecompany"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: northmarq
+  name: Northmarq
+  source: greenhouse  # verified 2026-12-14 — 13 postings, found by the Common Crawl ATS census
+  token: "northmarq"
+  sector: bank_other
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: pathstone
+  name: Pathstone
+  source: greenhouse  # verified 2026-12-14 — 28 postings, found by the regulator-listed site
+  token: "pathstone"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: regent_bank
+  name: Regent Bank
+  source: greenhouse  # verified 2026-12-14 — 16 postings, found by the Common Crawl ATS census
+  token: "regentbank"
+  sector: bank
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: triple_point
+  name: Triple Point
+  source: greenhouse  # verified 2026-12-14 — 23 postings, found by the Common Crawl ATS census
+  token: "triplepointllp"
+  sector: asset_manager
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: vivid_money
+  name: Vivid Money
+  source: personio  # verified 2026-12-14 — 18 postings, found by the Common Crawl ATS census
+  token: "vivid"
+  sector: bank_other
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: peninsula
+  name: Peninsula
+  source: custom  # verified 2026-12-14 — 12 postings, found by the Common Crawl ATS census; oil products trading (Pinpoint)
+  token: "https://peninsula360.pinpointhq.com/"
+  extra: { api: "https://peninsula360.pinpointhq.com/postings.json", items: data, id: id, title: title, location: location.name, url: "{url}" }
+  sector: prop_trading
+  hq_country: GI
+  priority: 3
+  enabled: true
+
+- slug: revaia
+  name: Revaia
+  source: smartrecruiters  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "revaia"
+  sector: asset_manager
+  hq_country: FR
+  priority: 3
+  enabled: true
+
+- slug: forbion
+  name: Forbion
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "forbion"
+  sector: asset_manager
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: greycroft
+  name: Greycroft
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "greycroft"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: pave_bank
+  name: Pave Bank
+  source: ashby  # verified 2026-12-14 — 26 postings, found by the Common Crawl ATS census
+  token: "pavebank"
+  sector: bank
+  hq_country: GE
+  priority: 3
+  enabled: true
+
+- slug: egeria
+  name: Egeria
+  source: recruitee  # verified 2026-12-14 — 2 postings, found by the regulator-listed site
+  token: "egeria"
+  sector: asset_manager
+  hq_country: NL
+  priority: 3
+  enabled: true
+
+- slug: oodle_finance
+  name: Oodle Finance
+  source: greenhouse  # verified 2026-12-14 — 4 postings, found by the Common Crawl ATS census
+  token: "oodlefinance"
+  sector: bank_other
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: piermont_bank
+  name: Piermont Bank
+  source: greenhouse  # verified 2026-12-14 — 16 postings, found by the Common Crawl ATS census
+  token: "piermontbank"
+  sector: bank
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: prima
+  name: Prima
+  source: custom  # verified 2026-12-14 — 90 postings, found by the Common Crawl ATS census; insurer with a quant analyst track (Lever EU host)
+  token: "https://jobs.eu.lever.co/prima"
+  extra: { api: "https://api.eu.lever.co/v0/postings/prima?mode=json", items: ., id: id, title: text, location: categories.location, url: "{hostedUrl}", description: descriptionPlain }
+  sector: bank_other
+  hq_country: IT
+  priority: 3
+  enabled: true
+
+- slug: scrum_ventures
+  name: Scrum Ventures
+  source: recruitee  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "scrumventures"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: visionaries_club
+  name: Visionaries Club
+  source: recruitee  # verified 2026-12-14 — 1 posting, found by the Common Crawl ATS census
+  token: "visionariesclub"
+  sector: asset_manager
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: smartbroker
+  name: Smartbroker
+  source: personio  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "smartbroker"
+  sector: bank_other
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: cloover
+  name: Cloover
+  source: personio  # verified 2026-12-14 — 33 postings, found by the Common Crawl ATS census; energy flexibility trading
+  token: "cloover"
+  sector: prop_trading
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: convera
+  name: Convera
+  source: greenhouse  # verified 2026-12-14 — 56 postings, found by the Common Crawl ATS census
+  token: "convera"
+  sector: bank_other
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: wormhole_labs
+  name: Wormhole Labs
+  source: ashby  # verified 2026-12-14 — 6 postings, found by the Common Crawl ATS census
+  token: "wormholelabs"
+  sector: crypto
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: metycle
+  name: METYCLE
+  source: personio  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census; metals trading
+  token: "metycle"
+  sector: prop_trading
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: straitsx
+  name: StraitsX
+  source: greenhouse  # verified 2026-12-14 — 37 postings, found by the regulator-listed site
+  token: "straitsx"
+  sector: crypto
+  hq_country: SG
+  priority: 3
+  enabled: true
+
+- slug: aptos
+  name: Aptos Labs
+  source: greenhouse  # verified 2026-12-14 — 7 postings, found by the Common Crawl ATS census
+  token: "aptoslabs"
+  sector: crypto
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: decibel
+  name: Decibel Foundation
+  source: greenhouse  # verified 2026-12-14 — 2 postings, found by the Common Crawl ATS census
+  token: "decibelfoundation"
+  sector: crypto
+  hq_country: SG
+  priority: 3
+  enabled: true
+
+- slug: motion_ventures
+  name: Motion Ventures
+  source: greenhouse  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census
+  token: "motionventures"
+  sector: asset_manager
+  hq_country: SG
+  priority: 3
+  enabled: true
+
+- slug: bf_saul
+  name: B.F. Saul Company
+  source: lever  # verified 2026-12-14 — 22 postings, found by the regulator-listed site
+  token: "bfsaul"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: addepar
+  name: Addepar
+  source: greenhouse  # verified 2026-12-14 — 108 postings, found by the Common Crawl ATS census
+  token: "addepar1"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: octus
+  name: Octus
+  source: greenhouse  # verified 2026-12-14 — 31 postings, found by the Common Crawl ATS census
+  token: "octus"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: kbra
+  name: KBRA
+  source: greenhouse  # verified 2026-12-14 — 69 postings, found by the Common Crawl ATS census
+  token: "krollbondratingagency"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: reflexivity
+  name: Reflexivity
+  source: greenhouse  # verified 2026-12-14 — 18 postings, found by the Common Crawl ATS census
+  token: "toggleai"
+  sector: vendor
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: smartkarma
+  name: Smartkarma
+  source: smartrecruiters  # verified 2026-12-14 — 11 postings, found by the Common Crawl ATS census
+  token: "smartkarma"
+  sector: vendor
+  hq_country: SG
+  priority: 3
+  enabled: true
+
+- slug: yipitdata
+  name: YipitData
+  source: greenhouse  # verified 2026-12-14 — 41 postings, found by the Common Crawl ATS census
+  token: "yipitdata"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: aave_labs
+  name: Aave Labs
+  source: custom  # verified 2026-12-14 — 15 postings, found by the Common Crawl ATS census (Lever EU host)
+  token: "https://jobs.eu.lever.co/aavelabs"
+  extra: { api: "https://api.eu.lever.co/v0/postings/aavelabs?mode=json", items: ., id: id, title: text, location: categories.location, url: "{hostedUrl}", description: descriptionPlain }
+  sector: crypto
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: bvnk
+  name: BVNK
+  source: greenhouse  # verified 2026-12-14 — 46 postings, found by the Common Crawl ATS census
+  token: "bvnk"
+  sector: crypto
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: tastytrade
+  name: tastytrade
+  source: greenhouse  # verified 2026-12-14 — 19 postings, found by the Common Crawl ATS census
+  token: "tastytrade"
+  sector: bank_other
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: swissborg
+  name: SwissBorg
+  source: lever  # verified 2026-12-14 — 8 postings, found by the Common Crawl ATS census
+  token: "swissborg"
+  sector: crypto
+  hq_country: CH
+  priority: 3
+  enabled: true
+
+- slug: protective_life
+  name: Protective Life
+  source: lever  # verified 2026-12-14 — 43 postings, found by the Common Crawl ATS census
+  token: "protective"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: kolmar
+  name: Kolmar Group
+  source: personio  # verified 2026-12-14 — 3 postings, found by the Common Crawl ATS census; petrochemicals trading
+  token: "kolmargroup"
+  sector: prop_trading
+  hq_country: CH
+  priority: 3
+  enabled: true
+
+- slug: ep_uk_investments
+  name: EP UK Investments
+  source: custom  # verified 2026-12-14 — 5 postings, found by the Common Crawl ATS census; gas and power trading (Pinpoint)
+  token: "https://epuki.pinpointhq.com/"
+  extra: { api: "https://epuki.pinpointhq.com/postings.json", items: data, id: id, title: title, location: location.name, url: "{url}" }
+  sector: prop_trading
+  hq_country: GB
+  priority: 3
+  enabled: true
+
+- slug: suena
+  name: Suena
+  source: personio  # verified 2026-12-14 — 10 postings, found by the Common Crawl ATS census; battery trading
+  token: "suena-energy"
+  sector: prop_trading
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: flexa
+  name: Flexa
+  source: personio  # verified 2026-12-14 — 8 postings, found by the Common Crawl ATS census; energy trading, data science
+  token: "flexa"
+  sector: prop_trading
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: upvest
+  name: Upvest
+  source: ashby  # verified 2026-12-14 — 27 postings, found by the Common Crawl ATS census
+  token: "upvest"
+  sector: vendor
+  hq_country: DE
+  priority: 3
+  enabled: true
+
+- slug: vwh_capital
+  name: VWH Capital Management
+  source: smartrecruiters  # verified 2026-12-14 — 3 postings, found by the regulator-listed site
+  token: "vwhcapitalmanagementlp"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: alpine_investors
+  name: Alpine Investors (internships)
+  source: ashby  # verified 2026-12-14 — 3 postings, found by the regulator-listed site
+  token: "alpine-internships"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: faropoint
+  name: Faropoint
+  source: greenhouse  # verified 2026-12-14 — 13 postings, found by the regulator-listed site
+  token: "faropoint"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: norvestor
+  name: Norvestor
+  source: personio  # verified 2026-12-14 — 1 posting, found by the regulator-listed site
+  token: "norvestor"
+  sector: asset_manager
+  hq_country: SE
+  priority: 3
+  enabled: true
+
+- slug: callan
+  name: Callan
+  source: lever  # verified 2026-12-14 — 4 postings, found by the regulator-listed site; investment consulting
+  token: "callan"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: mariner
+  name: Mariner
+  source: ashby  # verified 2026-12-14 — 21 postings, found by the regulator-listed site
+  token: "mariner-careers"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: public_com
+  name: Public.com
+  source: greenhouse  # verified 2026-12-14 — 7 postings, found by the regulator-listed site
+  token: "public"
+  sector: bank_other
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: sands_capital
+  name: Sands Capital
+  source: greenhouse  # verified 2026-12-14 — 1 posting, found by the regulator-listed site
+  token: "sandscapitalmanagementllc"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: vestmark
+  name: Vestmark
+  source: greenhouse  # verified 2026-12-14 — 3 postings, found by the regulator-listed site
+  token: "vestmark"
+  sector: vendor
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: superstate
+  name: Superstate
+  source: lever  # verified 2026-12-14 — 3 postings, found by the regulator-listed site
+  token: "superstate"
+  sector: crypto
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: brentwood
+  name: Brentwood Associates
+  source: workable  # verified 2026-12-14 — 4 postings, found by the regulator-listed site
+  token: "brentwood-associates"
+  sector: asset_manager
+  hq_country: US
+  priority: 3
+  enabled: true
+
+- slug: equal_ventures
+  name: Equal Ventures
+  source: ashby  # verified 2026-12-14 — 9 postings, found by the regulator-listed site
+  token: "equal-ventures"
+  sector: asset_manager
+  hq_country: US
   priority: 3
   enabled: true
